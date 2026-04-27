@@ -1,5 +1,6 @@
 export default function handler(req, res) {
   res.status(200).json({
-    message: "HomeEase API working 🚀"
+    message: "Backend is working 🚀",
+    status: "success"
   });
 }
