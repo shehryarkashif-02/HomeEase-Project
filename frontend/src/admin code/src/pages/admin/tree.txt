@@ -1,0 +1,26 @@
+Folder PATH listing
+Volume serial number is 0E4F-961C
+C:.
+¦   admindashboard.jsx
+¦   adminlayout.jsx
+¦   adminsidebar.jsx
+¦   filelist.txt
+¦   mock-server.js
+¦   themecontent.js
+¦   tree.txt
+¦   
++---pages
+        Approvals.jsx
+        Audit.jsx
+        Bookings.jsx
+        Compliance.jsx
+        Contracts.jsx
+        Dashboard.jsx
+        Monitoring.jsx
+        Reports.jsx
+        revenue.jsx
+        Security.jsx
+        ServiceDetails.jsx
+        Settings.jsx
+        Users.jsx
+        

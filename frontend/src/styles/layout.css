@@ -1,0 +1,23 @@
+/* Full wrapper */
+.layout {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: #f5f6fa;
+  font-family: 'Inter', sans-serif;
+}
+
+/* Body container */
+.layout-body {
+  display: flex;
+  height: calc(100vh - 70px);
+}
+
+/* Main content area */
+.layout-main {
+  flex: 1;
+  padding: 25px;
+  overflow-y: auto;
+  background: #f8f9fc;
+  transition: margin-left 0.3s ease;
+}

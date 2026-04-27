@@ -1,0 +1,171 @@
+/* General Styles for Payment Section (for both Employee and Employer) */
+
+/* Container for Payment sections */
+.payment-history-container,
+.pay-employee-container {
+  padding: 20px;
+  background-color: #f9f9f9;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  margin-top: 20px;
+}
+
+/* Title for Payment History */
+.payment-history-container h2,
+.pay-employee-container h2 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+}
+
+/* Error message */
+.error {
+  color: red;
+  font-size: 1rem;
+  margin-bottom: 20px;
+}
+
+/* Payments list */
+.payments-list {
+  margin-top: 20px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+}
+
+th, td {
+  padding: 12px;
+  text-align: left;
+  border: 1px solid #ddd;
+}
+
+th {
+  background-color: #f4f4f4;
+  font-weight: bold;
+}
+
+tr:nth-child(even) {
+  background-color: #fafafa;
+}
+
+tr:hover {
+  background-color: #f0f0f0;
+}
+
+td {
+  font-size: 1rem;
+}
+
+/* Button Styling */
+.dash-btn,
+.payment-history-container .dash-btn,
+.pay-employee-container .dash-btn {
+  background-color: #007bff;
+  color: white;
+  padding: 12px 20px;
+  text-decoration: none;
+  border-radius: 5px;
+  margin-top: 10px;
+  display: inline-block;
+}
+
+.dash-btn:hover,
+.payment-history-container .dash-btn:hover,
+.pay-employee-container .dash-btn:hover {
+  background-color: #0056b3;
+}
+
+/* Styling for Payment Card (Pay Employee) */
+.pay-employee-card {
+  background-color: #f1f1f1;
+  margin-top: 20px;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.pay-employee-card h4 {
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+}
+
+.pay-employee-card p {
+  font-size: 1.1rem;
+}
+
+/* Styling for Payment History Card */
+.payment-history-card {
+  background-color: #f1f1f1;
+  margin-top: 20px;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.payment-history-card h4 {
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+}
+
+.payment-history-card p {
+  font-size: 1.1rem;
+}
+
+/* Payment History Table */
+.payment-history-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+.payment-history-table th, .payment-history-table td {
+  padding: 12px;
+  text-align: left;
+  border: 1px solid #ddd;
+}
+
+.payment-history-table th {
+  background-color: #f4f4f4;
+  font-weight: bold;
+}
+
+.payment-history-table tr:nth-child(even) {
+  background-color: #fafafa;
+}
+
+.payment-history-table tr:hover {
+  background-color: #f0f0f0;
+}
+
+.payment-history-table td {
+  font-size: 1rem;
+}
+
+/* Responsive Styles for Mobile */
+@media (max-width: 768px) {
+  .payment-history-container,
+  .pay-employee-container {
+    padding: 15px;
+  }
+
+  .dash-btn {
+    padding: 10px;
+    font-size: 0.9rem;
+  }
+
+  table {
+    font-size: 0.9rem;
+  }
+
+  .payment-history-container h2,
+  .pay-employee-container h2 {
+    font-size: 1.5rem;
+  }
+
+  .pay-employee-card,
+  .payment-history-card {
+    padding: 15px;
+  }
+}

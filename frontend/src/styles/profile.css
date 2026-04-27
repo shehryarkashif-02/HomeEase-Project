@@ -1,0 +1,170 @@
+/* profile.css */
+
+/* Profile Page Container */
+.profile-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 40px;
+  background-color: #f9f9f9;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+h2 {
+  font-size: 32px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+/* Profile Header - Styling the Personal Info Section */
+.profile-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+.profile-header h3 {
+  font-size: 28px;
+  font-weight: 500;
+  color: #4e4ec8;
+}
+
+.profile-header .edit-btn,
+.profile-header .save-btn {
+  padding: 10px 20px;
+  font-size: 16px;
+  font-weight: 600;
+  background-color: #4e4ec8;
+  color: #fff;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.profile-header .edit-btn:hover,
+.profile-header .save-btn:hover {
+  background-color: #3c3cbb;
+}
+
+.profile-header .edit-btn:disabled,
+.profile-header .save-btn:disabled {
+  background-color: #cccccc;
+  cursor: not-allowed;
+}
+
+/* Profile Form Layout */
+.profile-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+/* Form Field Container */
+.profile-form div {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Label Styling */
+.profile-form label {
+  font-size: 16px;
+  font-weight: 500;
+  color: #444;
+  margin-bottom: 8px;
+}
+
+/* Input Fields */
+.profile-form input,
+.profile-form select {
+  padding: 12px;
+  font-size: 16px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background-color: #fff;
+  transition: border-color 0.3s ease;
+}
+
+.profile-form input:focus,
+.profile-form select:focus {
+  border-color: #4e4ec8;
+  outline: none;
+}
+
+.profile-form input[disabled],
+.profile-form select[disabled] {
+  background-color: #f1f1f1;
+  cursor: not-allowed;
+}
+
+/* Buttons Styling */
+.btn {
+  padding: 12px 24px;
+  font-size: 16px;
+  font-weight: 600;
+  background-color: #4e4ec8;
+  color: #fff;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  margin-top: 20px;
+}
+
+.btn:hover {
+  background-color: #3c3cbb;
+}
+
+.btn:disabled {
+  background-color: #cccccc;
+  cursor: not-allowed;
+}
+
+/* Save / Edit Button Group */
+.save-btn-group {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.save-btn-group button {
+  width: 150px;
+}
+
+/* Responsive Layout */
+@media (max-width: 768px) {
+  .profile-container {
+    padding: 20px;
+  }
+
+  h2 {
+    font-size: 28px;
+  }
+
+  .profile-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .profile-header h3 {
+    font-size: 24px;
+  }
+
+  .profile-form {
+    gap: 15px;
+  }
+
+  .profile-form label,
+  .profile-form input,
+  .profile-form select {
+    font-size: 14px;
+  }
+
+  .btn {
+    font-size: 14px;
+  }
+}

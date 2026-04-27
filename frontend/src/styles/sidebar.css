@@ -1,0 +1,98 @@
+/* src/styles/sidebar.css */
+
+/* ---------------------------
+   SIDEBAR CONTAINER
+---------------------------- */
+.sidebar {
+  width: 240px;
+  height: calc(100vh - 60px); /* Prevents overlapping navbar */
+  background: linear-gradient(180deg, #1e1e2d 0%, #2b2b3d 100%); /* Gradient background */
+  padding: 20px 10px;
+  position: fixed;
+  top: 60px; /* stays below navbar */
+  left: 0;
+  transition: width 0.3s ease, background-color 0.3s ease; /* Smooth width and background transitions */
+  color: #fff;
+  overflow-x: hidden;
+  overflow-y: auto;
+  border-right: 1px solid #2b2b3d;
+  z-index: 999;
+  visibility: visible; /* Sidebar visible */
+}
+
+/* Collapsed Mode - hide the sidebar */
+.sidebar.collapsed {
+  width: 0; /* Sidebar is completely collapsed */
+  visibility: hidden; /* Sidebar is hidden */
+}
+
+/* ---------------------------
+   MENU LIST
+---------------------------- */
+.sidebar-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* ---------------------------
+   MENU ITEMS
+---------------------------- */
+.sidebar-item {
+  padding: 12px;
+  font-size: 16px;
+  transition: all 0.3s ease;
+  margin-bottom: 8px;
+  border-radius: 6px;
+  text-align: left;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.1); /* Slightly transparent background */
+}
+
+/* Hover effect for expanded sidebar */
+.sidebar-item:hover {
+  background: #3c3c5d; /* Subtle hover effect */
+}
+
+/* Active page highlight */
+.sidebar-item.active {
+  background-color: #4e4ec8 !important;
+}
+
+.sidebar-item.active a {
+  color: #fff;
+  font-weight: bold;
+}
+
+/* Styling the links inside the sidebar items */
+.sidebar-item a {
+  color: #cfd1d4;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  font-size: 16px;
+  transition: color 0.2s ease;
+  padding-left: 10px;
+}
+
+/* ---------------------------
+   COLLAPSED MODE STYLING
+---------------------------- */
+.sidebar.collapsed .sidebar-item {
+  display: none; /* Completely hide items in collapsed mode */
+}
+
+/* ---------------------------
+   RESPONSIVE STYLES (Optional for smaller screens)
+---------------------------- */
+@media (max-width: 768px) {
+  .sidebar {
+    width: 100%; /* Sidebar becomes full width on small screens */
+  }
+
+  .sidebar.collapsed {
+    width: 100%; /* Full width when collapsed as well */
+  }
+}

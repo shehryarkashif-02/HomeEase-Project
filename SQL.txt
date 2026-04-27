@@ -1,0 +1,159 @@
+-- =====================================
+-- RESET DATABASE (Warning: deletes old data)
+-- =====================================
+DROP DATABASE IF EXISTS homeease;
+CREATE DATABASE homeease;
+USE homeease;
+
+-- =====================================
+-- USERS TABLE (employer, employee, admin)
+-- =====================================
+CREATE TABLE users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(150) NOT NULL,
+  email VARCHAR(150) UNIQUE NOT NULL,
+  password VARCHAR(255) NOT NULL,
+  role ENUM('employer','employee','admin') NOT NULL DEFAULT 'employer',
+  phone VARCHAR(30),
+  city ENUM('Islamabad','Rawalpindi') NOT NULL,
+  bio TEXT,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- =====================================
+-- SERVICES TABLE (types of jobs)
+-- =====================================
+CREATE TABLE services (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100) NOT NULL,
+  description TEXT
+);
+
+-- =====================================
+-- EMPLOYEE_SERVICES TABLE (mapping many-to-many)
+-- =====================================
+CREATE TABLE employee_services (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT NOT NULL,
+  service_id INT NOT NULL,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+  FOREIGN KEY (service_id) REFERENCES services(id) ON DELETE CASCADE,
+  UNIQUE KEY unique_user_service (user_id, service_id) -- prevent duplicates
+);
+
+-- =====================================
+-- JOBS TABLE (posted by employers)
+-- =====================================
+CREATE TABLE jobs (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  employer_id INT NOT NULL,
+  service_id INT NOT NULL,
+  city ENUM('Islamabad','Rawalpindi') NOT NULL,
+  description TEXT,
+  status ENUM('open','closed') DEFAULT 'open',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (employer_id) REFERENCES users(id) ON DELETE CASCADE,
+  FOREIGN KEY (service_id) REFERENCES services(id) ON DELETE CASCADE
+);
+
+-- =====================================
+-- BOOKINGS TABLE (confirmed hires)
+-- =====================================
+CREATE TABLE bookings (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  job_id INT NOT NULL,
+  employee_id INT NOT NULL,
+  employer_id INT NOT NULL,
+  status ENUM('pending','confirmed','completed','cancelled') DEFAULT 'pending',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (job_id) REFERENCES jobs(id) ON DELETE CASCADE,
+  FOREIGN KEY (employee_id) REFERENCES users(id) ON DELETE CASCADE,
+  FOREIGN KEY (employer_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+-- =====================================
+-- FEEDBACK TABLE (ratings & reviews)
+-- =====================================
+CREATE TABLE feedback (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  booking_id INT NOT NULL,
+  employer_id INT NOT NULL,
+  employee_id INT NOT NULL,
+  rating INT CHECK (rating BETWEEN 1 AND 5),
+  comments TEXT,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (booking_id) REFERENCES bookings(id) ON DELETE CASCADE,
+  FOREIGN KEY (employer_id) REFERENCES users(id) ON DELETE CASCADE,
+  FOREIGN KEY (employee_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+-- =====================================
+-- WAITING LIST TABLE (unmatched requests)
+-- =====================================
+CREATE TABLE waiting_list (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT NOT NULL,
+  role ENUM('employer','employee') NOT NULL,
+  service_id INT NOT NULL,
+  city ENUM('Islamabad','Rawalpindi') NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+  FOREIGN KEY (service_id) REFERENCES services(id) ON DELETE CASCADE
+);
+
+-- =====================================
+-- NOTIFICATIONS TABLE
+-- =====================================
+CREATE TABLE notifications (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT NOT NULL,
+  message VARCHAR(255) NOT NULL,
+  is_read BOOLEAN DEFAULT FALSE,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+-- =====================================
+-- INSERT SAMPLE DATA
+-- =====================================
+
+-- Users
+INSERT INTO users (name, email, password, role, phone, city, bio) VALUES
+('Ahmed Ali', 'ahmed@example.com', '123456', 'employer', '03001234567', 'Islamabad', 'Looking for a reliable home maid.'),
+('Fatima Bibi', 'fatima@example.com', '123456', 'employee', '03111234567', 'Islamabad', 'Experienced maid with 5 years of service.'),
+('Ali Raza', 'ali.raza@example.com', '123456', 'employee', '03221234567', 'Rawalpindi', 'Professional driver with valid license.'),
+('Admin User', 'admin@example.com', 'admin123', 'admin', '03000000000', 'Islamabad', 'System administrator.');
+
+-- Services
+INSERT INTO services (name, description) VALUES
+('Maid', 'House cleaning, cooking, and domestic help'),
+('Driver', 'Personal or home driver'),
+('Chef', 'Cooking meals for families'),
+('Guard', 'Home or personal security');
+
+-- Employee Services Mapping
+INSERT INTO employee_services (user_id, service_id) VALUES
+(2, 1), -- Fatima → Maid
+(3, 2), -- Ali Raza → Driver
+(3, 4); -- Ali Raza → Guard
+
+-- Jobs
+INSERT INTO jobs (employer_id, service_id, city, description) VALUES
+(1, 1, 'Islamabad', 'Need a maid for daily cleaning and cooking'),
+(1, 2, 'Rawalpindi', 'Need a driver for school pickup and drop');
+
+-- Bookings
+INSERT INTO bookings (job_id, employee_id, employer_id, status) VALUES
+(1, 2, 1, 'confirmed');
+
+-- Feedback
+INSERT INTO feedback (booking_id, employer_id, employee_id, rating, comments) VALUES
+(1, 1, 2, 5, 'Fatima was excellent, very professional and punctual.');
+
+-- Waiting List Example
+INSERT INTO waiting_list (user_id, role, service_id, city) VALUES
+(1, 'employer', 3, 'Islamabad'); -- Ahmed waiting for a Chef
+
+-- Notifications Example
+INSERT INTO notifications (user_id, message) VALUES
+(1, 'A Chef is now available in Islamabad for your request.');
