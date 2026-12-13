@@ -41,15 +41,15 @@ export default function Sidebar({ collapsed }) {
     { name: "Payments", link: "/employee/payment-history" },
     { name: "Documents", link: "/employee/documents" },
     { name: "Upload Docs", link: "/employee/upload-docs" },
-    
+
   ];
 
   const menu =
     user?.role === "admin"
       ? adminMenu
       : user?.role === "employer"
-      ? employerMenu
-      : employeeMenu;
+        ? employerMenu
+        : employeeMenu;
 
   return (
     <aside className={collapsed ? "sidebar collapsed" : "sidebar"}>

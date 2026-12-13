@@ -1,122 +1,95 @@
+import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import heroImage from '../assets/images/hero.jpeg'; // placeholder image
+import hero3dImg from '../assets/images/home_3d_hero.jpg';
 import '../styles/herosection.css';
 
 function HeroSection() {
   const navigate = useNavigate();
+  const [rotateX, setRotateX] = useState(0);
+  const [rotateY, setRotateY] = useState(0);
+
+  const handleMouseMove = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = e.clientX - rect.left - rect.width / 2;
+    const y = e.clientY - rect.top - rect.height / 2;
+    setRotateX((-y / rect.height) * 20);
+    setRotateY((x / rect.width) * 20);
+  };
+
+  const handleMouseLeave = () => {
+    setRotateX(0);
+    setRotateY(0);
+  };
 
   return (
-    <motion.section
-      initial={{ opacity: 0, y: 50 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 1 }}
-      style={styles.hero}
-    >
-      <div style={styles.container}>
-        {/* Left: Text */}
-        <div style={styles.left}>
-          <h1 style={styles.title}>
-            Reliable Home Services at Your Doorstep
+    <section className="hero-wrapper">
+      <div className="hero-container">
+        {/* Left Column: Text & CTAs */}
+        <motion.div
+          initial={{ opacity: 0, x: -40 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.6 }}
+        >
+          <div className="hero-badge">
+            <span>✨ #1 Household Service Platform</span>
+          </div>
+
+          <h1 className="hero-title">
+            Reliable Home Services <br />
+            <span className="gradient-text">At Your Doorstep</span>
           </h1>
-          <p style={styles.subtitle}>
-            Find trusted maids, cooks, drivers, and security guards with minimal effort.
+
+          <p className="hero-subtitle">
+            Book verified maids, experienced chefs, trusted drivers, and trained security guards effortlessly with instant confirmation.
           </p>
 
-          <div style={styles.buttons}>
-            <motion.button
-              style={styles.primaryBtn}
-              whileHover={{ scale: 1.05 }}
-              onClick={() => navigate('/signup')}
-            >
-              Get Started
-            </motion.button>
-
-            <motion.button
-              style={styles.secondaryBtn}
-              whileHover={{ scale: 1.05 }}
-              onClick={() => navigate('/login')}
-            >
-              Login
-            </motion.button>
+          <div className="hero-actions">
+            <button className="btn btn-primary" onClick={() => navigate('/signup')}>
+              Get Started Free ➔
+            </button>
+            <button className="btn btn-outline" onClick={() => navigate('/services')}>
+              Explore Services
+            </button>
           </div>
-        </div>
 
-        {/* Right: Image */}
-        <div style={styles.right}>
-          <img src={heroImage} alt="Home Services" style={styles.heroImg} />
+          <div className="hero-stats">
+            <div className="stat-item">
+              <h4>1,200+</h4>
+              <p>Verified Professionals</p>
+            </div>
+            <div className="stat-item">
+              <h4>4.9 ★</h4>
+              <p>Average Rating</p>
+            </div>
+            <div className="stat-item">
+              <h4>100%</h4>
+              <p>Guaranteed Satisfaction</p>
+            </div>
+          </div>
+        </motion.div>
+
+        {/* Right Column: 3D Parallax Card */}
+        <div
+          className="hero-3d-stage"
+          onMouseMove={handleMouseMove}
+          onMouseLeave={handleMouseLeave}
+        >
+          <motion.div
+            className="hero-3d-card"
+            style={{
+              transform: `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`,
+            }}
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+          >
+            <img src={hero3dImg} alt="HomeEase 3D Services" className="hero-3d-image" />
+          </motion.div>
         </div>
       </div>
-    </motion.section>
+    </section>
   );
 }
-
-const styles = {
-  hero: {
-    width: 'max',
-    padding: '80px 20px',
-    background: 'linear-gradient(135deg, #e0f7fa, #80cbc4)',
-  },
-  container: {
-    display: 'flex',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    maxWidth: '1200px',
-    margin: '0 auto',
-    flexWrap: 'wrap',
-  },
-  left: {
-    flex: '1',
-    minWidth: '300px',
-    marginBottom: '30px',
-  },
-  title: {
-    fontSize: '42px',
-    fontWeight: '700',
-    marginBottom: '20px',
-    color: '#004d40',
-  },
-  subtitle: {
-    fontSize: '18px',
-    marginBottom: '30px',
-    color: '#00695c',
-  },
-  buttons: {
-    display: 'flex',
-    gap: '15px',
-    flexWrap: 'wrap',
-  },
-  primaryBtn: {
-    padding: '14px 28px',
-    backgroundColor: '#00796b',
-    color: 'white',
-    border: 'none',
-    borderRadius: '50px',
-    cursor: 'pointer',
-    fontSize: '16px',
-    fontWeight: '500',
-  },
-  secondaryBtn: {
-    padding: '14px 28px',
-    backgroundColor: 'white',
-    color: '#00796b',
-    border: '2px solid #00796b',
-    borderRadius: '50px',
-    cursor: 'pointer',
-    fontSize: '16px',
-    fontWeight: '500',
-  },
-  right: {
-    flex: '1',
-    minWidth: '300px',
-    display: 'flex',
-    justifyContent: 'center',
-  },
-  heroImg: {
-    maxWidth: '100%',
-    height: 'auto',
-    borderRadius: '20px',
-  },
-};
 
 export default HeroSection;

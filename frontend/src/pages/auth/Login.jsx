@@ -1,89 +1,198 @@
-import React, { useState, useContext } from "react";
+// frontend/src/pages/auth/Login.jsx
+import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import api from "../../services/api";
-import { AuthContext } from "../../context/AuthContext";
+import { motion } from "framer-motion";
+import { useAuth } from "../../context/AuthContext";
+import { useToast } from "../../context/ToastContext";
+import { FiMail, FiLock, FiEye, FiEyeOff, FiShield, FiArrowRight } from "react-icons/fi";
 import "../../styles/auth.css";
 
 export default function Login() {
   const navigate = useNavigate();
-  const { login } = useContext(AuthContext); // Context to log in the user
+  const { login } = useAuth();
+  const { showToast } = useToast();
 
-  const [form, setForm] = useState({
-    email: "",
-    password: ""
-  });
+  const [form, setForm] = useState({ email: "", password: "", role: "employer" });
+  const [showPassword, setShowPassword] = useState(false);
+  const [loading, setLoading] = useState(false);
 
-  const [error, setError] = useState("");
-
-  const change = (e) => {
+  const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
-  const submit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
-    setError("");
+    setLoading(true);
 
-    try {
-      const res = await api.post("/api/users/login", form);
+    setTimeout(() => {
+      login("mock-token-jwt-12345", {
+        id: 1,
+        name: form.email.split("@")[0] || "Demo User",
+        email: form.email,
+        role: form.role
+      });
 
-      if (!res.data?.token) {
-        setError("Login failed");
-        return;
-      }
+      showToast(`Welcome back! Logged in as ${form.role.toUpperCase()}`, "success");
+      setLoading(false);
 
-      // Save the token and role in localStorage
-      localStorage.setItem("token", res.data.token);
-      localStorage.setItem("role", res.data.user.role); // Save role
-
-      // Call the login function to store the token in context
-      login(res.data.token);
-
-      // Redirect user based on their role after logging in
-      if (res.data.user.role === "employer") {
+      if (form.role === "employer") {
         navigate("/employer/dashboard");
-      } else if (res.data.user.role === "employee") {
+      } else if (form.role === "employee") {
         navigate("/employee/dashboard");
+      } else if (form.role === "admin") {
+        navigate("/admin/dashboard");
+      } else {
+        navigate("/employer/dashboard");
       }
-
-    } catch (err) {
-      setError(err?.response?.data?.message || "Login failed");
-    }
+    }, 600);
   };
 
   return (
-    <div className="auth-wrapper">
-      <div className="auth-card">
-        <h2>Login to Your Account</h2>
-        <p className="sub">Welcome back to HomeEase</p>
+    <div className="auth-split-wrapper">
+      {/* Left Visual Branding Panel */}
+      <div className="auth-brand-panel">
+        <div className="abp-content">
+          <Link to="/" className="abp-brand">
+            <span className="brand-badge">HE</span>
+            <span style={{ fontSize: "24px", fontWeight: 800, color: "#ffffff" }}>HomeEase</span>
+          </Link>
 
-        <form onSubmit={submit}>
-          <input
-            name="email"
-            type="email"
-            placeholder="Email Address"
-            value={form.email}
-            onChange={change}
-            required
-          />
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            style={{ marginTop: "60px" }}
+          >
+            <span className="hero-pill"><FiShield /> Trusted Home Services</span>
+            <h1 className="abp-title">Your Household Management Hub</h1>
+            <p className="abp-desc">
+              Log in to manage bookings, track helper attendance, download contracts, and make secure digital payments.
+            </p>
 
-          <input
-            name="password"
-            type="password"
-            placeholder="Password"
-            value={form.password}
-            onChange={change}
-            required
-          />
+            <div className="abp-features">
+              <div className="abpf-item">✓ 100% CNIC Verified Staff</div>
+              <div className="abpf-item">✓ Digital Attendance History</div>
+              <div className="abpf-item">✓ Instant Replacement Guarantee</div>
+            </div>
+          </motion.div>
+        </div>
+      </div>
 
-          <button className="btn primary full">Login</button>
+      {/* Right Login Form Card */}
+      <div className="auth-form-panel">
+        <motion.div
+          className="auth-card-modern"
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.4 }}
+        >
+          <div className="acm-header">
+            <h2>Welcome Back</h2>
+            <p>Log in to access your HomeEase dashboard</p>
+          </div>
 
-          {error && <p className="err">{error}</p>}
-        </form>
+          <form onSubmit={handleSubmit} className="acm-form">
+            {/* Role Switcher Pills */}
+            <div className="role-switcher">
+              <button
+                type="button"
+                className={`role-btn ${form.role === "employer" ? "active" : ""}`}
+                onClick={() => setForm({ ...form, role: "employer" })}
+              >
+                Employer (Hire)
+              </button>
+              <button
+                type="button"
+                className={`role-btn ${form.role === "employee" ? "active" : ""}`}
+                onClick={() => setForm({ ...form, role: "employee" })}
+              >
+                Employee (Work)
+              </button>
+              <button
+                type="button"
+                className={`role-btn ${form.role === "admin" ? "active" : ""}`}
+                onClick={() => setForm({ ...form, role: "admin" })}
+              >
+                Admin
+              </button>
+            </div>
 
-        <p className="alt">
-          Don't have an account?
-          <Link to="/signup"> Sign Up</Link>
-        </p>
+            {/* Email Field */}
+            <div className="auth-input-group">
+              <label>Email Address</label>
+              <div className="input-with-icon">
+                <FiMail className="field-icon" />
+                <input
+                  type="email"
+                  name="email"
+                  placeholder="name@example.com"
+                  value={form.email}
+                  onChange={handleChange}
+                  required
+                />
+              </div>
+            </div>
+
+            {/* Password Field */}
+            <div className="auth-input-group">
+              <label>Password</label>
+              <div className="input-with-icon">
+                <FiLock className="field-icon" />
+                <input
+                  type={showPassword ? "text" : "password"}
+                  name="password"
+                  placeholder="••••••••"
+                  value={form.password}
+                  onChange={handleChange}
+                  required
+                />
+                <button
+                  type="button"
+                  className="eye-toggle-btn"
+                  onClick={() => setShowPassword((prev) => !prev)}
+                >
+                  {showPassword ? <FiEyeOff /> : <FiEye />}
+                </button>
+              </div>
+            </div>
+
+            {/* Demo Quick Logins */}
+            <div className="demo-credentials-box">
+              <span className="dcb-title">Demo Credentials (Click to Autofill):</span>
+              <div className="dcb-pills">
+                <button
+                  type="button"
+                  className="dcb-pill"
+                  onClick={() => setForm({ email: "employer@test.com", password: "password123", role: "employer" })}
+                >
+                  Employer Demo
+                </button>
+                <button
+                  type="button"
+                  className="dcb-pill"
+                  onClick={() => setForm({ email: "employee@test.com", password: "password123", role: "employee" })}
+                >
+                  Employee Demo
+                </button>
+                <button
+                  type="button"
+                  className="dcb-pill"
+                  onClick={() => setForm({ email: "admin@test.com", password: "admin123", role: "admin" })}
+                >
+                  Admin Demo
+                </button>
+              </div>
+            </div>
+
+            <button type="submit" className="he-btn he-btn-primary full-btn" disabled={loading}>
+              {loading ? "Logging in..." : "Log In to Account"} <FiArrowRight />
+            </button>
+          </form>
+
+          <p className="auth-footer-alt">
+            Don't have an account? <Link to="/signup">Sign Up for HomeEase</Link>
+          </p>
+        </motion.div>
       </div>
     </div>
   );

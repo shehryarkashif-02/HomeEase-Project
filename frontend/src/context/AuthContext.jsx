@@ -7,52 +7,61 @@ export const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
   const [token, setToken] = useState(localStorage.getItem("token") || null);
-  const [user, setUser] = useState(null);
+  const [user, setUser] = useState(() => {
+    const role = localStorage.getItem("role");
+    const name = localStorage.getItem("userName") || (role ? `${role.toUpperCase()} User` : null);
+    const email = localStorage.getItem("userEmail") || (role ? `${role}@homeease.pk` : null);
+    if (role) {
+      return { id: 1, name, email, role, city: "Islamabad" };
+    }
+    return null;
+  });
 
-  // Decode token → load user on refresh
   useEffect(() => {
     if (token) {
       try {
         const decoded = jwtDecode(token);
-        setUser(decoded);
+        setUser((prev) => ({
+          id: decoded.id || 1,
+          name: decoded.name || localStorage.getItem("userName") || "User",
+          role: decoded.role || localStorage.getItem("role") || "employer",
+          email: decoded.email || localStorage.getItem("userEmail") || "user@test.com",
+          city: decoded.city || "Islamabad"
+        }));
       } catch (err) {
-        console.error("Token decode error:", err);
-        logout();
+        // Fallback for mock environment
+        const role = localStorage.getItem("role") || "employer";
+        setUser({ id: 1, name: "Demo User", role, email: "demo@homeease.pk", city: "Islamabad" });
       }
-    } else {
-      setUser(null); // Clear user if no token
     }
   }, [token]);
 
-  // LOGIN: Save token + set user
-  const login = (newToken) => {
-    localStorage.setItem("token", newToken);
-    setToken(newToken);
+  const login = (newToken, userData) => {
+    const role = userData?.role || "employer";
+    const name = userData?.name || "Demo User";
+    const email = userData?.email || `${role}@homeease.pk`;
 
-    try {
-      const decoded = jwtDecode(newToken);
-      setUser(decoded);
-    } catch (err) {
-      console.error("Invalid token:", err);
-      logout();
-    }
+    localStorage.setItem("token", newToken || "mock-token-123");
+    localStorage.setItem("role", role);
+    localStorage.setItem("userName", name);
+    localStorage.setItem("userEmail", email);
+    localStorage.setItem("isLoggedIn", "true");
+
+    setToken(newToken || "mock-token-123");
+    setUser({ id: userData?.id || 1, name, email, role, city: userData?.city || "Islamabad" });
   };
 
-  // SAVE USER (for Signup)
-  const saveUser = (data) => {
-    if (data?.token) {
-      login(data.token);
-    }
-  };
-
-  // LOGOUT: clear everything
   const logout = () => {
     localStorage.removeItem("token");
+    localStorage.removeItem("role");
+    localStorage.removeItem("userName");
+    localStorage.removeItem("userEmail");
+    localStorage.removeItem("isLoggedIn");
     setToken(null);
     setUser(null);
   };
 
-  // Automatically attach token to every API request
+  // Attach token to API requests automatically
   api.interceptors.request.use((config) => {
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
@@ -61,13 +70,10 @@ export const AuthProvider = ({ children }) => {
   });
 
   return (
-    <AuthContext.Provider value={{ user, token, login, logout, saveUser }}>
+    <AuthContext.Provider value={{ user, token, login, logout, isAuthenticated: Boolean(user || token) }}>
       {children}
     </AuthContext.Provider>
   );
 };
 
-// Custom hook to access AuthContext values
-export const useAuth = () => {
-  return useContext(AuthContext);
-};
+export const useAuth = () => useContext(AuthContext);

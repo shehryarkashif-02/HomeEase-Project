@@ -21,8 +21,8 @@ function About() {
   return (
     <>
       <Navbar />
-      
-      
+
+
 
       <section style={styles.cardsSection}>
         {cards.map((card, index) => (

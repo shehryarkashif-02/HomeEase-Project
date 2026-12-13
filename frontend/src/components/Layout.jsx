@@ -9,7 +9,7 @@ export default function Layout({ children }) {
   const { user } = useContext(AuthContext);
 
   // sidebar collapse state, default to true (collapsed initially)
-  const [collapsed, setCollapsed] = useState(true); 
+  const [collapsed, setCollapsed] = useState(true);
 
   // pages where navbar & sidebar should NOT appear
   const authPages = ["/", "/signup"];

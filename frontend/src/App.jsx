@@ -1,141 +1,134 @@
-import React, { useEffect, useState } from "react";
-import { Routes, Route, useNavigate } from "react-router-dom";
+import React from "react";
+import { Routes, Route, Navigate, Link } from "react-router-dom";
 
-// Context
+// Context Providers
 import { AuthProvider } from "./context/AuthContext";
+import { ToastProvider } from "./context/ToastContext";
+import { TaskProvider } from "./context/TaskContext";
 
-// Layout and Components
-import Layout from "./components/Layout";
+// Layouts
+import PublicLayout from "./layouts/PublicLayout";
+import DashboardLayout from "./layouts/DashboardLayout";
 import ProtectedRoute from "./components/ProtectedRoute";
-import ErrorBoundary from "./components/ErrorBoundary";  // Import the ErrorBoundary
+import ErrorBoundary from "./components/ErrorBoundary";
 
 // Public Pages
-import Home from "./pages/Home";
-import Services from "./pages/Services";
-import ServiceDetails from "./pages/ServiceDetails";
-import About from "./pages/About";
-import Contact from "./pages/Contact";
+import Home from "./pages/public/Home";
+import Services from "./pages/public/Services";
+import ServiceDetails from "./pages/public/ServiceDetails";
+import Providers from "./pages/public/Providers";
+import About from "./pages/public/About";
+import Contact from "./pages/public/Contact";
 import Login from "./pages/auth/Login";
 import Signup from "./pages/auth/Signup";
 
-// Employee Pages (Updated)
-import EmployeeProfile from "./pages/employee/EmployeeProfile";
+// Employee Module Pages
 import EmployeeDashboard from "./pages/employee/EmployeeDashboard";
+import EmployeeProfile from "./pages/employee/EmployeeProfile";
+import MyJobs from "./pages/employee/MyJobs";
+import EmployeeTasks from "./pages/employee/EmployeeTasks";
 import MarkAttendance from "./pages/employee/MarkAttendance";
-import AttendanceHistory from "./pages/employee/AttendanceHistory";
 import Documents from "./pages/employee/Documents";
 import UploadDoc from "./pages/employee/UploadDoc";
-import MyJobs from "./pages/employee/MyJobs";
-import ServicesPage from "./pages/employee/Services";
+import LeaveRequestPage from "./pages/employee/LeaveRequestPage";
 import PaymentHistory from "./pages/employee/PaymentHistory";
-import LeaveRequestPage from "./pages/employee/LeaveRequestPage"; // Added Leave Request
 
-// Employer Pages
+// Employer Module Pages
 import EmployerDashboard from "./pages/employer/EmployerDashboard";
-import EmployerProfile from "./pages/employer/EmployerProfile"; // Employer Profile
-import AttendanceView from "./pages/employer/AttendanceView"; // Attendance View
-import BookingDetails from "./pages/employer/BookingDetails"; // Booking Details
-import HireEmployee from "./pages/employer/HireEmployee"; // Hire Employee
-import Payments from "./pages/employer/Payments"; // Payments
-import MyBookings from "./pages/employer/MyBookings"; // My Bookings
+import EmployerProfile from "./pages/employer/EmployerProfile";
+import EmployerTasks from "./pages/employer/EmployerTasks";
+import AttendanceView from "./pages/employer/AttendanceView";
+import HireEmployee from "./pages/employer/HireEmployee";
+import Payments from "./pages/employer/Payments";
+import MyBookings from "./pages/employer/MyBookings";
 
-// Global Styles
-import "./styles/app.css";
+// Admin Module Pages
+import AdminDashboard from "./pages/admin/AdminDashboard";
+import VerifyCNIC from "./pages/admin/VerifyCNIC";
+import VerifyDocs from "./pages/admin/VerifyDocs";
+
+// Global Theme Styles
+import "./styles/theme.css";
+import "./styles/components.css";
 import "./styles/navbar.css";
+import "./styles/sidebar.css";
+import "./styles/layout.css";
 import "./styles/auth.css";
-import "./styles/index.css";
 import "./styles/dashboard.css";
-import "./styles/employer.css"; // Add employer styles
 
 export default function App() {
-  const navigate = useNavigate();
-  const [role, setRole] = useState(localStorage.getItem("role")); // Initialize role from localStorage
-
-  useEffect(() => {
-    if (role) {
-      // Redirect to the correct dashboard based on role
-      if (role === "employer") {
-        navigate("/employer/dashboard");
-      } else if (role === "employee") {
-        navigate("/employee/dashboard");
-      }
-    }
-  }, [role, navigate]); // Re-run when role changes
-
   return (
     <AuthProvider>
-      <Routes>
-        {/* ========================
-            PUBLIC ROUTES
-        ========================= */}
-        <Route path="/" element={<Home />} />
-        <Route path="/services" element={<Services />} />
-        <Route path="/services/:serviceName" element={<ServiceDetails />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/contact" element={<Contact />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/signup" element={<Signup />} />
+      <ToastProvider>
+        <TaskProvider>
+          <ErrorBoundary>
+          <Routes>
+            {/* PUBLIC LANDING ROUTES (PublicLayout) */}
+            <Route path="/" element={<PublicLayout><Home /></PublicLayout>} />
+            <Route path="/services" element={<PublicLayout><Services /></PublicLayout>} />
+            <Route path="/services/:serviceName" element={<PublicLayout><ServiceDetails /></PublicLayout>} />
+            <Route path="/providers" element={<PublicLayout><Providers /></PublicLayout>} />
+            <Route path="/about" element={<PublicLayout><About /></PublicLayout>} />
+            <Route path="/contact" element={<PublicLayout><Contact /></PublicLayout>} />
+            <Route path="/login" element={<Login />} />
+            <Route path="/signup" element={<Signup />} />
 
-        {/* ========================
-            PROTECTED ROUTES (with layout)
-        ========================= */}
-        <Route
-          path="/*"
-          element={
-            <ProtectedRoute>
-              <Layout>
-                <ErrorBoundary>
-                  <Routes>
-                    {/* ========================
-                        EMPLOYEE ROUTES (Updated)
-                    ========================= */}
-                    <Route path="employee/dashboard" element={<EmployeeDashboard />} />
-                    <Route path="employee/mark-attendance" element={<MarkAttendance />} />
-                    <Route path="employee/attendance-history" element={<AttendanceHistory />} />
-                    <Route path="employee/documents" element={<Documents />} />
-                    <Route path="employee/upload-docs" element={<UploadDoc />} />
-                    <Route path="employee/my-jobs" element={<MyJobs />} />
-                    <Route path="employee/services" element={<ServicesPage />} />
-                    <Route path="employee/profile" element={<EmployeeProfile />} />
-                    <Route path="employee/payment-history" element={<PaymentHistory />} />
-                    <Route path="employee/leave-request" element={<LeaveRequestPage />} /> {/* Leave Request */}
+            {/* CONVENIENCE ALIAS REDIRECTS */}
+            <Route path="/dashboard" element={<Navigate to="/employer/dashboard" replace />} />
+            <Route path="/profile" element={<Navigate to="/employer/profile" replace />} />
+            <Route path="/employer" element={<Navigate to="/employer/dashboard" replace />} />
+            <Route path="/employee" element={<Navigate to="/employee/dashboard" replace />} />
+            <Route path="/admin" element={<Navigate to="/admin/dashboard" replace />} />
 
-                    {/* ========================
-                        EMPLOYER ROUTES (Updated)
-                    ========================= */}
-                    <Route path="employer/dashboard" element={<EmployerDashboard />} />
-                    <Route path="employer/profile" element={<EmployerProfile />} />
-                    <Route path="employer/attendance" element={<AttendanceView />} />
-                    <Route path="employer/bookings" element={<BookingDetails />} />
-                    <Route path="employer/hire" element={<HireEmployee />} />
-                    <Route path="employer/payments" element={<Payments />} />
-                    <Route path="employer/my-bookings" element={<MyBookings />} />
+            {/* EMPLOYER DASHBOARD ROUTES (DashboardLayout) */}
+            <Route path="/employer/dashboard" element={<ProtectedRoute><DashboardLayout><EmployerDashboard /></DashboardLayout></ProtectedRoute>} />
+            <Route path="/employer/hire" element={<ProtectedRoute><DashboardLayout><HireEmployee /></DashboardLayout></ProtectedRoute>} />
+            <Route path="/employer/bookings" element={<ProtectedRoute><DashboardLayout><MyBookings /></DashboardLayout></ProtectedRoute>} />
+            <Route path="/employer/tasks" element={<ProtectedRoute><DashboardLayout><EmployerTasks /></DashboardLayout></ProtectedRoute>} />
+            <Route path="/employer/attendance" element={<ProtectedRoute><DashboardLayout><AttendanceView /></DashboardLayout></ProtectedRoute>} />
+            <Route path="/employer/payments" element={<ProtectedRoute><DashboardLayout><Payments /></DashboardLayout></ProtectedRoute>} />
+            <Route path="/employer/profile" element={<ProtectedRoute><DashboardLayout><EmployerProfile /></DashboardLayout></ProtectedRoute>} />
 
-                    {/* ========================
-                        DEFAULT ROUTES (REDIRECT BASED ON ROLE)
-                    ========================= */}
-                    <Route
-                      path="dashboard"
-                      element={role === "employer" ? <EmployerDashboard /> : <EmployeeDashboard />}
-                    />
+            {/* EMPLOYEE DASHBOARD ROUTES (DashboardLayout) */}
+            <Route path="/employee/dashboard" element={<ProtectedRoute><DashboardLayout><EmployeeDashboard /></DashboardLayout></ProtectedRoute>} />
+            <Route path="/employee/profile" element={<ProtectedRoute><DashboardLayout><EmployeeProfile /></DashboardLayout></ProtectedRoute>} />
+            <Route path="/employee/my-jobs" element={<ProtectedRoute><DashboardLayout><MyJobs /></DashboardLayout></ProtectedRoute>} />
+            <Route path="/employee/tasks" element={<ProtectedRoute><DashboardLayout><EmployeeTasks /></DashboardLayout></ProtectedRoute>} />
+            <Route path="/employee/attendance" element={<ProtectedRoute><DashboardLayout><MarkAttendance /></DashboardLayout></ProtectedRoute>} />
+            <Route path="/employee/mark-attendance" element={<ProtectedRoute><DashboardLayout><MarkAttendance /></DashboardLayout></ProtectedRoute>} />
+            <Route path="/employee/attendance-history" element={<ProtectedRoute><DashboardLayout><MarkAttendance /></DashboardLayout></ProtectedRoute>} />
+            <Route path="/employee/documents" element={<ProtectedRoute><DashboardLayout><Documents /></DashboardLayout></ProtectedRoute>} />
+            <Route path="/employee/upload-docs" element={<ProtectedRoute><DashboardLayout><UploadDoc /></DashboardLayout></ProtectedRoute>} />
+            <Route path="/employee/leave-request" element={<ProtectedRoute><DashboardLayout><LeaveRequestPage /></DashboardLayout></ProtectedRoute>} />
+            <Route path="/employee/payment-history" element={<ProtectedRoute><DashboardLayout><PaymentHistory /></DashboardLayout></ProtectedRoute>} />
 
-                    {/* Fallback route */}
-                    <Route
-                      path="*"
-                      element={
-                        <div style={{ padding: "50px", textAlign: "center" }}>
-                          <h2>404 - Page Not Found</h2>
-                          <p>The page you're looking for doesn't exist.</p>
-                        </div>
-                      }
-                    />
-                  </Routes>
-                </ErrorBoundary>
-              </Layout>
-            </ProtectedRoute>
-          }
-        />
-      </Routes>
+            {/* ADMIN DASHBOARD ROUTES (DashboardLayout) */}
+            <Route path="/admin/dashboard" element={<ProtectedRoute><DashboardLayout><AdminDashboard /></DashboardLayout></ProtectedRoute>} />
+            <Route path="/admin/users" element={<ProtectedRoute><DashboardLayout><AdminDashboard /></DashboardLayout></ProtectedRoute>} />
+            <Route path="/admin/verify-cnic" element={<ProtectedRoute><DashboardLayout><VerifyCNIC /></DashboardLayout></ProtectedRoute>} />
+            <Route path="/admin/verify-docs" element={<ProtectedRoute><DashboardLayout><VerifyDocs /></DashboardLayout></ProtectedRoute>} />
+            <Route path="/admin/payments" element={<ProtectedRoute><DashboardLayout><Payments /></DashboardLayout></ProtectedRoute>} />
+            <Route path="/admin/profile" element={<ProtectedRoute><DashboardLayout><EmployerProfile /></DashboardLayout></ProtectedRoute>} />
+            <Route path="/admin/settings" element={<ProtectedRoute><DashboardLayout><EmployerProfile /></DashboardLayout></ProtectedRoute>} />
+
+            {/* Fallback 404 Route */}
+            <Route
+              path="*"
+              element={
+                <PublicLayout>
+                  <div style={{ padding: "100px 24px", textAlign: "center", minHeight: "60vh" }}>
+                    <h1 style={{ fontSize: "48px", fontWeight: 800, color: "#00796b" }}>404</h1>
+                    <h2>Page Not Found</h2>
+                    <p style={{ color: "#64748b", margin: "16px 0 24px 0" }}>The page you are looking for does not exist or has been moved.</p>
+                    <Link to="/" className="he-btn he-btn-primary">Return To Home</Link>
+                  </div>
+                </PublicLayout>
+              }
+            />
+          </Routes>
+        </ErrorBoundary>
+        </TaskProvider>
+      </ToastProvider>
     </AuthProvider>
   );
 }
