@@ -81,7 +81,7 @@ export default function Sidebar({ collapsed, toggleSidebar }) {
         {/* Top Brand Header with Embedded Sidebar Collapse Button */}
         <div className="sidebar-brand-header">
           <Link to="/" className="sidebar-brand-link">
-            <span className="brand-badge">HE</span>
+            <img src="/logo.svg" alt="HomeEase Logo" className="brand-logo" />
             {!collapsed && (
               <div className="brand-title-group">
                 <span className="sidebar-brand-text">HomeEase</span>

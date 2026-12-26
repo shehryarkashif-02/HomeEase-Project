@@ -1,47 +1,79 @@
-import { motion } from 'framer-motion';
+// frontend/src/components/HowItWorks.jsx
+import React from "react";
+import { motion } from "framer-motion";
+import { FiUserPlus, FiSliders, FiCalendar } from "react-icons/fi";
+import heroBgImg from "../assets/images/hero-bg.jpg";
+import "../styles/services.css";
 
 function HowItWorks() {
   const steps = [
-    { title: "1. Sign Up", description: "Create an account as a family or service provider." },
-    { title: "2. Choose Service", description: "Browse services and select the one that fits your needs." },
-    { title: "3. Book & Manage", description: "Book services, track tasks, and give feedback." }
+    {
+      num: "01",
+      icon: FiUserPlus,
+      title: "Create Your Account",
+      description:
+        "Sign up in under a minute as a household employer or verified domestic professional.",
+    },
+    {
+      num: "02",
+      icon: FiSliders,
+      title: "Select Your Service",
+      description:
+        "Browse CNIC-verified maids, chefs, drivers, and security guards tailored to your schedule.",
+    },
+    {
+      num: "03",
+      icon: FiCalendar,
+      title: "Book & Manage Easily",
+      description:
+        "Confirm instant bookings, track daily attendance, and manage digital payments effortlessly.",
+    },
   ];
 
   return (
-    <section style={styles.section}>
-      <h2 style={styles.heading}>How HomeEase Works</h2>
+    <section
+      className="how-it-works-section"
+      style={{ backgroundImage: `url(${heroBgImg})` }}
+    >
+      <div className="how-it-works-overlay" />
 
-      <div style={styles.steps}>
-        {steps.map((step, index) => (
-          <motion.div
-            key={index}
-            style={styles.step}
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            whileHover={{ scale: 1.05, boxShadow: '0px 8px 20px rgba(0,0,0,0.2)' }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.3, delay: index * 0.1 }}
-          >
-            <h3>{step.title}</h3>
-            <p>{step.description}</p>
-          </motion.div>
-        ))}
+      <div className="public-section-inner relative-z">
+        <div className="section-header-center light">
+          <span className="section-eyebrow gold">SIMPLE PROCESS</span>
+          <h2 className="section-heading-lg light">How HomeEase Works</h2>
+          <p className="section-subtext light">
+            Three effortless steps to bring trusted, vetted staff into your home.
+          </p>
+        </div>
+
+        <div className="how-steps-grid">
+          {steps.map((step, index) => {
+            const Icon = step.icon;
+            return (
+              <motion.div
+                key={step.num}
+                className="how-step-card"
+                initial={{ opacity: 0, y: 28 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                whileHover={{ y: -6 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.45, delay: index * 0.1 }}
+              >
+                <div className="how-step-top">
+                  <div className="how-step-icon">
+                    <Icon />
+                  </div>
+                  <span className="how-step-num">{step.num}</span>
+                </div>
+                <h3 className="how-step-title">{step.title}</h3>
+                <p className="how-step-desc">{step.description}</p>
+              </motion.div>
+            );
+          })}
+        </div>
       </div>
     </section>
   );
 }
-
-const styles = {
-  section: { padding: '70px 20px', textAlign: 'center' },
-  heading: { fontSize: '30px', marginBottom: '40px' },
-  steps: { display: 'flex', justifyContent: 'center', gap: '40px', flexWrap: 'wrap' },
-  step: {
-    width: '260px',
-    padding: '20px',
-    border: '1px solid #ddd',
-    borderRadius: '8px',
-    textAlign: 'center'
-  }
-};
 
 export default HowItWorks;

@@ -1,11 +1,14 @@
 // frontend/src/pages/public/Contact.jsx
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import Footer from '../../components/common/Footer';
-import background from '../../assets/images/background.jpeg';
+import React, { useState } from "react";
+import { motion } from "framer-motion";
+import { FiPhoneCall, FiMail, FiMapPin, FiClock, FiSend, FiCheckCircle } from "react-icons/fi";
+import Footer from "../../components/common/Footer";
+import heroBgImg from "../../assets/images/hero-bg.jpg";
+import ctaBgImg from "../../assets/images/hero.jpeg";
+import "../../styles/services.css";
 
 export default function Contact() {
-  const [formData, setFormData] = useState({ name: '', email: '', phone: '', message: '' });
+  const [formData, setFormData] = useState({ name: "", email: "", phone: "", message: "" });
   const [submitted, setSubmitted] = useState(false);
 
   const handleChange = (e) => {
@@ -17,42 +20,60 @@ export default function Contact() {
     setSubmitted(true);
     setTimeout(() => {
       setSubmitted(false);
-      setFormData({ name: '', email: '', phone: '', message: '' });
+      setFormData({ name: "", email: "", phone: "", message: "" });
     }, 4000);
   };
 
+  const contactDetails = [
+    { icon: FiPhoneCall, title: "Phone Support", value: "0301-5294310 / 0301-6456265" },
+    { icon: FiMail, title: "Email Support", value: "support@homeease.pk" },
+    { icon: FiMapPin, title: "Service Cities", value: "Islamabad & Rawalpindi, Pakistan" },
+    { icon: FiClock, title: "Working Hours", value: "Mon – Sat: 9:00 AM – 10:00 PM" },
+  ];
+
   return (
-    <div style={styles.wrapper}>
-      {/* Aesthetic Hero Banner */}
-      <section style={styles.heroBanner}>
+    <div className="services-page-wrapper">
+      {/* Full-Bleed Photo Hero Banner */}
+      <section className="services-hero-banner" style={{ minHeight: "300px" }}>
+        <img src={ctaBgImg} alt="Contact HomeEase" className="services-hero-img" />
+        <div className="services-hero-overlay" />
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          style={{ textAlign: 'center', color: 'white' }}
+          transition={{ duration: 0.55 }}
+          className="services-hero-content"
         >
-          <span style={styles.heroPill}>24/7 Customer Support</span>
-          <h1 style={styles.heroTitle}>Get in Touch with HomeEase</h1>
-          <p style={styles.heroDesc}>Have questions or need assistance? Our support team is here for you.</p>
+          <h1>Get in Touch with HomeEase</h1>
+          <p>
+            Have questions or need personalized assistance? Our dedicated support team is ready to help.
+          </p>
         </motion.div>
       </section>
 
-      {/* Main Form & Contact Info Section */}
-      <section style={{ ...styles.mainSection, backgroundImage: `linear-gradient(rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.85)), url(${background})` }}>
+      {/* Main Form & Contact Info Section with Architectural Background */}
+      <section
+        style={{
+          ...styles.mainSection,
+          backgroundImage: `linear-gradient(135deg, rgba(5, 28, 25, 0.88) 0%, rgba(0, 66, 56, 0.86) 100%), url(${heroBgImg})`,
+        }}
+      >
         <div style={styles.container}>
           {/* Left: Contact Form */}
           <motion.div
             style={styles.formBox}
-            initial={{ opacity: 0, x: -30 }}
-            animate={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
           >
             <h2 style={styles.boxTitle}>Send Us a Message</h2>
-            <p style={styles.boxSub}>Fill out the form below and we will get back to you within 2 hours.</p>
+            <p style={styles.boxSub}>
+              Fill out the form below and our team will respond within 2 business hours.
+            </p>
 
             {submitted && (
               <div style={styles.successAlert}>
-                🎉 Thank you! Your message has been sent successfully.
+                <FiCheckCircle />
+                <span>Thank you! Your message has been sent successfully.</span>
               </div>
             )}
 
@@ -109,54 +130,40 @@ export default function Contact() {
                 />
               </div>
 
-              <button type="submit" className="he-btn he-btn-primary" style={styles.submitBtn}>
-                Send Message ➔
+              <button type="submit" className="hero-cta-primary" style={styles.submitBtn}>
+                <span>Send Message</span>
+                <FiSend />
               </button>
             </form>
           </motion.div>
 
-          {/* Right: Contact Details & Office Hours */}
+          {/* Right: Contact Details */}
           <motion.div
             style={styles.infoBox}
-            initial={{ opacity: 0, x: 30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5, delay: 0.15 }}
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.12 }}
           >
-            <h2 style={styles.boxTitle}>Contact Information</h2>
-            <p style={styles.boxSub}>Reach out directly via phone or email for urgent support.</p>
+            <h2 style={styles.boxTitleLight}>Contact Information</h2>
+            <p style={styles.boxSubLight}>
+              Reach out directly via phone or email for booking inquiries and priority support.
+            </p>
 
             <div style={styles.infoList}>
-              <div style={styles.infoItem}>
-                <span style={styles.infoIcon}>📞</span>
-                <div>
-                  <h4>Phone Support</h4>
-                  <p>0301-5294310 / 0301-6456265</p>
-                </div>
-              </div>
-
-              <div style={styles.infoItem}>
-                <span style={styles.infoIcon}>📧</span>
-                <div>
-                  <h4>Email Support</h4>
-                  <p>support@homeease.pk</p>
-                </div>
-              </div>
-
-              <div style={styles.infoItem}>
-                <span style={styles.infoIcon}>📍</span>
-                <div>
-                  <h4>Service Cities</h4>
-                  <p>Islamabad & Rawalpindi, Pakistan</p>
-                </div>
-              </div>
-
-              <div style={styles.infoItem}>
-                <span style={styles.infoIcon}>⏰</span>
-                <div>
-                  <h4>Working Hours</h4>
-                  <p>Mon - Sat: 9:00 AM - 10:00 PM</p>
-                </div>
-              </div>
+              {contactDetails.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <div key={item.title} style={styles.infoItem}>
+                    <div style={styles.infoIconBox}>
+                      <Icon />
+                    </div>
+                    <div>
+                      <h4 style={styles.infoItemTitle}>{item.title}</h4>
+                      <p style={styles.infoItemVal}>{item.value}</p>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </motion.div>
         </div>
@@ -168,135 +175,151 @@ export default function Contact() {
 }
 
 const styles = {
-  wrapper: {
-    minHeight: '100vh',
-    display: 'flex',
-    flexDirection: 'column'
-  },
-  heroBanner: {
-    padding: '60px 20px',
-    background: 'linear-gradient(135deg, #0f172a 0%, #1e293b 100%)'
-  },
-  heroPill: {
-    display: 'inline-block',
-    background: 'rgba(40, 207, 193, 0.2)',
-    border: '1px solid rgba(40, 207, 193, 0.4)',
-    color: '#28cfc1',
-    fontSize: '13px',
-    fontWeight: '700',
-    padding: '4px 14px',
-    borderRadius: '20px',
-    marginBottom: '12px'
-  },
-  heroTitle: {
-    fontSize: '38px',
-    fontWeight: '800',
-    marginBottom: '10px'
-  },
-  heroDesc: {
-    fontSize: '16px',
-    color: '#cbd5e1'
-  },
   mainSection: {
-    padding: '80px 24px',
-    backgroundSize: 'cover',
-    backgroundPosition: 'center',
-    flex: 1
+    padding: "80px 24px",
+    backgroundSize: "cover",
+    backgroundPosition: "center",
+    flex: 1,
   },
   container: {
-    maxWidth: '1140px',
-    margin: '0 auto',
-    display: 'grid',
-    gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))',
-    gap: '36px'
+    maxWidth: "1140px",
+    margin: "0 auto",
+    display: "grid",
+    gridTemplateColumns: "repeat(auto-fit, minmax(340px, 1fr))",
+    gap: "32px",
+    alignItems: "stretch",
   },
   formBox: {
-    backgroundColor: '#ffffff',
-    padding: '40px',
-    borderRadius: '24px',
-    boxShadow: '0 20px 40px rgba(0, 0, 0, 0.2)'
+    backgroundColor: "#ffffff",
+    padding: "40px",
+    borderRadius: "24px",
+    boxShadow: "0 24px 48px rgba(0, 0, 0, 0.28)",
   },
   infoBox: {
-    backgroundColor: 'rgba(255, 255, 255, 0.95)',
-    padding: '40px',
-    borderRadius: '24px',
-    boxShadow: '0 20px 40px rgba(0, 0, 0, 0.2)',
-    backdropFilter: 'blur(10px)'
+    backgroundColor: "rgba(6, 30, 28, 0.84)",
+    backdropFilter: "blur(20px)",
+    WebkitBackdropFilter: "blur(20px)",
+    border: "1px solid rgba(40, 207, 193, 0.24)",
+    padding: "40px",
+    borderRadius: "24px",
+    boxShadow: "0 24px 48px rgba(4, 24, 22, 0.35)",
+    display: "flex",
+    flexDirection: "column",
+    justifyContent: "center",
   },
   boxTitle: {
-    fontSize: '24px',
-    fontWeight: '800',
-    color: '#0f172a',
-    marginBottom: '6px'
+    fontSize: "24px",
+    fontWeight: "800",
+    color: "#0f172a",
+    margin: "0 0 8px 0",
   },
   boxSub: {
-    fontSize: '14px',
-    color: '#64748b',
-    marginBottom: '28px'
+    fontSize: "14px",
+    color: "#64748b",
+    margin: "0 0 28px 0",
+  },
+  boxTitleLight: {
+    fontSize: "24px",
+    fontWeight: "800",
+    color: "#ffffff",
+    margin: "0 0 8px 0",
+  },
+  boxSubLight: {
+    fontSize: "14px",
+    color: "#cbd5e1",
+    margin: "0 0 32px 0",
+    lineHeight: "1.6",
   },
   successAlert: {
-    backgroundColor: '#e0f2f1',
-    color: '#00796b',
-    padding: '12px 16px',
-    borderRadius: '12px',
-    marginBottom: '20px',
-    fontSize: '14px',
-    fontWeight: '600'
+    display: "flex",
+    alignItems: "center",
+    gap: "10px",
+    backgroundColor: "#e0f2f1",
+    color: "#00796b",
+    padding: "12px 16px",
+    borderRadius: "12px",
+    marginBottom: "20px",
+    fontSize: "14px",
+    fontWeight: "600",
   },
   form: {
-    display: 'flex',
-    flexDirection: 'column',
-    gap: '18px'
+    display: "flex",
+    flexDirection: "column",
+    gap: "18px",
   },
   inputRow: {
-    display: 'grid',
-    gridTemplateColumns: '1fr 1fr',
-    gap: '16px'
+    display: "grid",
+    gridTemplateColumns: "1fr 1fr",
+    gap: "16px",
   },
   inputGroup: {
-    display: 'flex',
-    flexDirection: 'column',
-    gap: '6px'
+    display: "flex",
+    flexDirection: "column",
+    gap: "6px",
   },
   label: {
-    fontSize: '13px',
-    fontWeight: '700',
-    color: '#334155'
+    fontSize: "13px",
+    fontWeight: "700",
+    color: "#334155",
   },
   input: {
-    width: '100%',
-    padding: '12px',
-    borderRadius: '8px',
-    border: '1px solid #cbd5e1',
-    fontSize: '14px',
-    outline: 'none'
+    width: "100%",
+    padding: "12px 14px",
+    borderRadius: "12px",
+    border: "1px solid #cbd5e1",
+    fontSize: "14px",
+    outline: "none",
+    color: "#0f172a",
+    backgroundColor: "#f8fafc",
   },
   textarea: {
-    width: '100%',
-    padding: '12px',
-    borderRadius: '8px',
-    border: '1px solid #cbd5e1',
-    fontSize: '14px',
-    outline: 'none'
+    width: "100%",
+    padding: "12px 14px",
+    borderRadius: "12px",
+    border: "1px solid #cbd5e1",
+    fontSize: "14px",
+    outline: "none",
+    color: "#0f172a",
+    backgroundColor: "#f8fafc",
+    resize: "vertical",
   },
   submitBtn: {
-    marginTop: '10px',
-    width: '100%'
+    marginTop: "6px",
+    width: "100%",
+    justifyContent: "center",
   },
   infoList: {
-    display: 'flex',
-    flexDirection: 'column',
-    gap: '24px'
+    display: "flex",
+    flexDirection: "column",
+    gap: "24px",
   },
   infoItem: {
-    display: 'flex',
-    alignItems: 'flex-start',
-    gap: '16px'
+    display: "flex",
+    alignItems: "center",
+    gap: "16px",
   },
-  infoIcon: {
-    fontSize: '24px',
-    background: '#e0f2f1',
-    padding: '10px',
-    borderRadius: '14px'
-  }
+  infoIconBox: {
+    width: "48px",
+    height: "48px",
+    borderRadius: "14px",
+    background: "rgba(40, 207, 193, 0.16)",
+    border: "1px solid rgba(40, 207, 193, 0.38)",
+    color: "#5eead4",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    fontSize: "20px",
+    flexShrink: 0,
+  },
+  infoItemTitle: {
+    fontSize: "14px",
+    fontWeight: "700",
+    color: "#ffffff",
+    margin: "0 0 3px 0",
+  },
+  infoItemVal: {
+    fontSize: "14px",
+    color: "#cbd5e1",
+    margin: 0,
+  },
 };

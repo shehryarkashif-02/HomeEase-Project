@@ -1,7 +1,7 @@
 // frontend/src/components/common/Footer.jsx
 import React from "react";
 import { Link } from "react-router-dom";
-import { FiHome, FiBriefcase, FiUsers, FiInfo, FiPhoneCall, FiShield, FiMail, FiMapPin } from "react-icons/fi";
+import { FiHome, FiBriefcase, FiUsers, FiInfo, FiPhoneCall, FiMail, FiMapPin } from "react-icons/fi";
 import "../../styles/footer.css";
 
 export default function Footer() {
@@ -11,15 +11,12 @@ export default function Footer() {
         {/* Column 1: Brand Info */}
         <div className="footer-col brand-col">
           <div className="footer-brand">
-            <span className="brand-badge">HE</span>
+            <img src="/logo.svg" alt="HomeEase Logo" className="brand-logo" />
             <span className="brand-text">HomeEase</span>
           </div>
           <p className="footer-desc">
             Pakistan's premier household service platform. Connecting families with verified, trusted maids, cooks, drivers, and security guards.
           </p>
-          <div className="trust-pill">
-            <FiShield style={{ color: "#28cfc1" }} /> 100% CNIC & Document Verified Staff
-          </div>
         </div>
 
         {/* Column 2: Quick Navigation */}

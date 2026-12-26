@@ -1,32 +1,49 @@
+// frontend/src/components/ServiceCard.jsx
+import React from "react";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
+import { FiArrowRight } from "react-icons/fi";
+import "../styles/services.css";
 
-function ServiceCard({ title, description, image }) {
+function ServiceCard({ title, description, image, badge, slug: customSlug, rate }) {
   const navigate = useNavigate();
-
-  const slug = title.toLowerCase().replace(/\s+/g, "-");
+  const slug = customSlug || title.toLowerCase().replace(/\s+/g, "-");
 
   return (
     <motion.div
-      className="service-card"
-      whileHover={{ scale: 1.05, boxShadow: "0 8px 20px rgba(0,0,0,0.15)" }}
+      className="he-service-card"
+      whileHover={{ y: -6 }}
+      transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
       onClick={() => navigate(`/services/${slug}`)}
-      style={{ cursor: "pointer" }}
     >
-      <img src={image} alt={title} className="service-image" />
+      {/* Clean Top Image Frame */}
+      <div className="he-service-card-media">
+        <img src={image} alt={title} className="he-service-card-img" />
+        <div className="he-service-card-media-fade" />
+        {badge && <span className="he-service-card-tag">{badge}</span>}
+        {rate && <span className="he-service-card-rate">{rate}</span>}
+      </div>
 
-      <h3>{title}</h3>
-      <p>{description}</p>
+      {/* Crisp Aligned Content Body */}
+      <div className="he-service-card-body">
+        <h3 className="he-service-card-title">{title}</h3>
+        <p className="he-service-card-desc">{description}</p>
 
-      <button
-        className="btn-primary"
-        onClick={(e) => {
-          e.stopPropagation();
-          navigate("/login");
-        }}
-      >
-        Login to Book
-      </button>
+        <div className="he-service-card-actions">
+          <button
+            type="button"
+            className="he-service-card-btn"
+            onClick={(e) => {
+              e.stopPropagation();
+              navigate("/login");
+            }}
+          >
+            <span>Book Now</span>
+            <FiArrowRight />
+          </button>
+          <span className="he-service-card-link">Details</span>
+        </div>
+      </div>
     </motion.div>
   );
 }

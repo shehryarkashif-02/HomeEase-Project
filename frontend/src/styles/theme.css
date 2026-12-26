@@ -20,7 +20,9 @@
   
   /* Gradients */
   --gradient-primary: linear-gradient(135deg, #1ea896 0%, #00796b 100%);
-  --gradient-dark: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #004d40 100%);
+  --accent-gradient: linear-gradient(135deg, #1ea896 0%, #00796b 100%);
+  --gradient-gold: linear-gradient(135deg, #f5d982 0%, #d4af37 55%, #c59b27 100%);
+  --gradient-dark: linear-gradient(135deg, #070b14 0%, #0f172a 55%, #004d40 100%);
   --gradient-glass: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.7) 100%);
   --gradient-subtle: linear-gradient(135deg, #e0f7fa 0%, #e0f2f1 100%);
 

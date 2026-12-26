@@ -1,10 +1,10 @@
 // frontend/src/data/mockData.js
 // Comprehensive mock dataset for HomeEase SaaS Platform
 
-import maidImg from "../assets/images/maid.jpeg";
-import cookImg from "../assets/images/chef.jpeg";
-import driverImg from "../assets/images/driver.jpeg";
-import guardImg from "../assets/images/security_guard.jpeg";
+import maidImg from "../assets/images/service-maid.jpg";
+import cookImg from "../assets/images/service-chef.jpg";
+import driverImg from "../assets/images/service-driver.jpg";
+import guardImg from "../assets/images/service-guard.jpg";
 
 export const initialServices = [
   {
@@ -133,6 +133,74 @@ export const initialProviders = [
     verifiedCNIC: true,
     status: "Available",
     bio: "Retired armed forces veteran with training in residential security and gate management."
+  },
+  {
+    id: 105,
+    name: "Saima Bibi",
+    role: "employee",
+    service: "House Cleaning & Maid",
+    serviceSlug: "maid",
+    rating: 4.92,
+    reviewsCount: 68,
+    experience: "5 Years",
+    city: "Rawalpindi",
+    locality: "Bahria Town Phase 4 & 7",
+    hourlyRate: 1400,
+    avatar: "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=250&q=80",
+    verifiedCNIC: true,
+    status: "Available",
+    bio: "Detail-oriented housekeeper experienced in deep kitchen cleaning, laundry, and ironing."
+  },
+  {
+    id: 106,
+    name: "Chef Nadia Kamal",
+    role: "employee",
+    service: "Home Chef & Cooking",
+    serviceSlug: "cook",
+    rating: 4.96,
+    reviewsCount: 91,
+    experience: "9 Years",
+    city: "Rawalpindi",
+    locality: "DHA Phase 2 & Chaklala",
+    hourlyRate: 2400,
+    avatar: "https://images.unsplash.com/photo-1595273670150-bd0c3c392e46?auto=format&fit=crop&w=250&q=80",
+    verifiedCNIC: true,
+    status: "Available",
+    bio: "Specializes in healthy family meal prep, diabetic-friendly menus, and traditional Pakistani cuisine."
+  },
+  {
+    id: 107,
+    name: "Kamran Siddiqui",
+    role: "employee",
+    service: "Personal & Family Driver",
+    serviceSlug: "driver",
+    rating: 4.91,
+    reviewsCount: 73,
+    experience: "11 Years",
+    city: "Islamabad",
+    locality: "F-6, F-7 & E-7",
+    hourlyRate: 1900,
+    avatar: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=250&q=80",
+    verifiedCNIC: true,
+    status: "Available",
+    bio: "Executive chauffeur skilled in automatic & luxury vehicles, airport transfers, and school runs."
+  },
+  {
+    id: 108,
+    name: "Havildar Imran Afridi",
+    role: "employee",
+    service: "24/7 Security Guard",
+    serviceSlug: "security-guard",
+    rating: 4.94,
+    reviewsCount: 62,
+    experience: "14 Years",
+    city: "Rawalpindi",
+    locality: "DHA Phase 1 & Bahria Town",
+    hourlyRate: 2100,
+    avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=250&q=80",
+    verifiedCNIC: true,
+    status: "Available",
+    bio: "Disciplined night-watch and residential gate specialist trained in CCTV monitoring and access control."
   }
 ];
 

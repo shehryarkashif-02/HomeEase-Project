@@ -1,54 +1,73 @@
-import { motion } from 'framer-motion';
+// frontend/src/components/WhyChoose.jsx
+import React from "react";
+import { motion } from "framer-motion";
+import { FiShield, FiMapPin, FiZap, FiStar } from "react-icons/fi";
+import "../styles/services.css";
 
 function WhyChoose() {
   const features = [
     {
+      icon: FiShield,
       title: "Verified Service Providers",
-      description: "All maids, cooks, drivers, and security guards are verified for your safety."
+      description:
+        "Every maid, chef, driver, and security guard completes strict CNIC and document verification for your peace of mind.",
     },
     {
-      title: "Serving Islamabad & Rawalpindi",
-      description: "Currently offering services in these two cities with reliable providers."
+      icon: FiMapPin,
+      title: "Islamabad & Rawalpindi",
+      description:
+        "Dedicated local coverage across all major sectors, DHA, and Bahria Town with dependable neighborhood staff.",
     },
     {
-      title: "Easy Booking",
-      description: "Book services easily with just a few clicks after login."
+      icon: FiZap,
+      title: "Effortless Booking",
+      description:
+        "Reserve full-time or part-time household professionals in just a few clicks with instant confirmation.",
     },
     {
-      title: "Feedback & Ratings",
-      description: "Check previous reviews to make informed decisions before booking."
-    }
+      icon: FiStar,
+      title: "Transparent Ratings",
+      description:
+        "Review verified family ratings, experience levels, and attendance records before making your decision.",
+    },
   ];
 
   return (
-    <section style={styles.section}>
-      <h2 style={styles.heading}>Why Choose HomeEase?</h2>
+    <section className="why-choose-section">
+      <div className="public-section-inner">
+        <div className="section-header-center">
+          <span className="section-eyebrow">THE HOMEEASE STANDARD</span>
+          <h2 className="section-heading-lg">Why Choose HomeEase?</h2>
+          <p className="section-subtext">
+            Built for families who value safety, punctuality, and consistently high standards at home.
+          </p>
+        </div>
 
-      <div style={styles.features}>
-        {features.map((feature, index) => (
-          <motion.div
-            key={index}
-            style={styles.feature}
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            whileHover={{ scale: 1.05, boxShadow: '0px 8px 20px rgba(0,0,0,0.2)' }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.3, delay: index * 0.1 }}
-          >
-            <h3>{feature.title}</h3>
-            <p>{feature.description}</p>
-          </motion.div>
-        ))}
+        <div className="why-features-grid">
+          {features.map((feature, index) => {
+            const Icon = feature.icon;
+            return (
+              <motion.div
+                key={feature.title}
+                className="why-feature-card"
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                whileHover={{ y: -6 }}
+                viewport={{ once: true, amount: 0.1 }}
+                transition={{ duration: 0.45, delay: index * 0.08 }}
+              >
+                <div className="why-feature-icon">
+                  <Icon />
+                </div>
+                <h3 className="why-feature-title">{feature.title}</h3>
+                <p className="why-feature-desc">{feature.description}</p>
+              </motion.div>
+            );
+          })}
+        </div>
       </div>
     </section>
   );
 }
-
-const styles = {
-  section: { padding: '70px 20px', textAlign: 'center' },
-  heading: { fontSize: '30px', marginBottom: '40px' },
-  features: { display: 'flex', justifyContent: 'center', gap: '30px', flexWrap: 'wrap' },
-  feature: { width: '250px', padding: '20px', border: '1px solid #2dd8c1ff', borderRadius: '8px', textAlign: 'center' }
-};
 
 export default WhyChoose;

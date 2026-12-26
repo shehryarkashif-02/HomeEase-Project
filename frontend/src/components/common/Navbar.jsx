@@ -91,18 +91,39 @@ export default function Navbar({ toggleSidebar, isPublicOverlay, sidebarCollapse
     return `${roleCapitalized} Dashboard`;
   };
 
+  const isHomePage = location.pathname === "/";
+
+  const navLinks = [
+    { path: "/", label: "Home", icon: FiHome, match: (p) => p === "/" },
+    { path: "/services", label: "Services", icon: FiBriefcase, match: (p) => p.startsWith("/services") },
+    { path: "/providers", label: "Providers", icon: FiUsers, match: (p) => p === "/providers" },
+    { path: "/about", label: "About", icon: FiInfo, match: (p) => p === "/about" },
+    { path: "/contact", label: "Contact", icon: FiPhoneCall, match: (p) => p === "/contact" },
+  ];
+
   return (
-    <header
+    <motion.header
+      initial={isPublicPage ? { y: -20, opacity: 0 } : false}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
       className={`navbar-header ${
         isPublicPage ? "public-navbar" : "dashboard-navbar"
-      } ${scrolled ? "scrolled" : ""} ${sidebarCollapsed ? "sidebar-collapsed" : ""}`}
+      } ${isHomePage ? "home-overlay-navbar" : ""} ${scrolled ? "scrolled" : ""} ${
+        sidebarCollapsed ? "sidebar-collapsed" : ""
+      }`}
     >
       <div className="navbar-container">
         {/* Left Section: Public Brand or Dashboard Page Title */}
         <div className="navbar-left">
           {isPublicPage ? (
             <Link to="/" className="navbar-brand">
-              <span className="brand-badge">HE</span>
+              <motion.img
+                whileHover={{ scale: 1.08, rotate: 3 }}
+                transition={{ type: "spring", stiffness: 320, damping: 18 }}
+                src="/logo.svg"
+                alt="HomeEase Logo"
+                className="brand-logo"
+              />
               <span className="brand-text">HomeEase</span>
             </Link>
           ) : (
@@ -116,22 +137,30 @@ export default function Navbar({ toggleSidebar, isPublicOverlay, sidebarCollapse
 
         {/* Center Public Navigation Links ONLY rendered for Logged Out users on public pages */}
         {!isAuthenticated && isPublicPage ? (
-          <nav className="navbar-nav-center">
-            <Link to="/" className={`nav-item ${location.pathname === "/" ? "active" : ""}`}>
-              <FiHome className="nav-icon" /> Home
-            </Link>
-            <Link to="/services" className={`nav-item ${location.pathname.startsWith("/services") ? "active" : ""}`}>
-              <FiBriefcase className="nav-icon" /> Services
-            </Link>
-            <Link to="/providers" className={`nav-item ${location.pathname === "/providers" ? "active" : ""}`}>
-              <FiUsers className="nav-icon" /> Providers
-            </Link>
-            <Link to="/about" className={`nav-item ${location.pathname === "/about" ? "active" : ""}`}>
-              <FiInfo className="nav-icon" /> About
-            </Link>
-            <Link to="/contact" className={`nav-item ${location.pathname === "/contact" ? "active" : ""}`}>
-              <FiPhoneCall className="nav-icon" /> Contact
-            </Link>
+          <nav className="navbar-nav-center" aria-label="Main navigation">
+            <div className="nav-dock">
+              {navLinks.map((item) => {
+                const Icon = item.icon;
+                const active = item.match(location.pathname);
+                return (
+                  <Link
+                    key={item.path}
+                    to={item.path}
+                    className={`nav-item ${active ? "active" : ""}`}
+                  >
+                    {active && (
+                      <motion.span
+                        layoutId="navbar-active-pill"
+                        className="nav-active-pill"
+                        transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                      />
+                    )}
+                    <Icon className="nav-icon" />
+                    <span className="nav-label">{item.label}</span>
+                  </Link>
+                );
+              })}
+            </div>
           </nav>
         ) : (
           /* Empty Center Spacer when Logged In */
@@ -142,12 +171,17 @@ export default function Navbar({ toggleSidebar, isPublicOverlay, sidebarCollapse
         <div className="navbar-right">
           {!isAuthenticated ? (
             <div className="auth-buttons">
-              <Link to="/login" className="he-btn he-btn-outline login-btn">
-                Login
-              </Link>
-              <Link to="/signup" className="he-btn he-btn-primary signup-btn">
-                Sign Up
-              </Link>
+              <motion.div whileHover={{ y: -1 }} whileTap={{ scale: 0.97 }}>
+                <Link to="/login" className="nav-login-btn">
+                  Login
+                </Link>
+              </motion.div>
+              <motion.div whileHover={{ y: -2, scale: 1.02 }} whileTap={{ scale: 0.97 }}>
+                <Link to="/signup" className="nav-signup-btn">
+                  <span>Sign Up</span>
+                  <span className="nav-signup-dot" />
+                </Link>
+              </motion.div>
             </div>
           ) : (
             <div className="user-profile-menu" ref={dropdownRef}>
@@ -258,6 +292,6 @@ export default function Navbar({ toggleSidebar, isPublicOverlay, sidebarCollapse
           </motion.div>
         )}
       </AnimatePresence>
-    </header>
+    </motion.header>
   );
 }

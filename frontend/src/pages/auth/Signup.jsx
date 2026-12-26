@@ -58,7 +58,7 @@ export default function Signup() {
       <div className="auth-brand-panel">
         <div className="abp-content">
           <Link to="/" className="abp-brand">
-            <span className="brand-badge">HE</span>
+            <img src="/logo.svg" alt="HomeEase Logo" className="brand-logo" />
             <span style={{ fontSize: "24px", fontWeight: 800, color: "#ffffff" }}>HomeEase</span>
           </Link>
 
