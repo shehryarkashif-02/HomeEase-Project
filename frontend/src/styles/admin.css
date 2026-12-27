@@ -788,17 +788,95 @@
   .adm-main-col,
   .adm-main-col.collapsed {
     margin-left: 0;
+    width: 100%;
+    overflow-x: hidden;
   }
   .adm-mobile-menu-btn {
     display: flex;
+    flex-shrink: 0;
   }
   .adm-global-search {
     display: none;
   }
   .adm-topbar {
     padding: 0 16px;
+    gap: 10px;
   }
   .adm-content {
     padding: 20px 16px 36px 16px;
+  }
+}
+
+@media (max-width: 640px) {
+  .adm-topbar {
+    padding: 0 12px;
+    height: 58px;
+    gap: 8px;
+  }
+  .adm-topbar-left {
+    gap: 8px;
+    min-width: 0;
+    flex: 1;
+  }
+  .adm-breadcrumbs {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .adm-breadcrumbs > span:first-child,
+  .adm-breadcrumbs > svg {
+    display: none;
+  }
+  .adm-breadcrumbs strong {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 14px;
+  }
+  .adm-topbar-right {
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .adm-icon-btn {
+    width: 34px;
+    height: 34px;
+  }
+  .adm-profile-trigger {
+    padding: 3px;
+    gap: 0;
+  }
+  .adm-profile-name {
+    display: none;
+  }
+  .adm-popover {
+    width: min(300px, calc(100vw - 24px));
+    right: -4px;
+  }
+  .adm-content {
+    padding: 16px 12px 32px 12px;
+  }
+  .adm-page-header {
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .adm-page-title {
+    font-size: 19px;
+  }
+  .adm-table-toolbar {
+    padding: 12px 14px;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .adm-table th,
+  .adm-table td {
+    padding: 10px 12px;
+    font-size: 12.5px;
+  }
+  .adm-pagination {
+    padding: 12px 14px;
+    flex-direction: column;
+    align-items: flex-start;
   }
 }

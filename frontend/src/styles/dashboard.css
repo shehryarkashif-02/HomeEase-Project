@@ -906,3 +906,16 @@
     grid-template-columns: 1fr;
   }
 }
+
+@media (max-width: 640px) {
+  .requests-grid {
+    grid-template-columns: 1fr;
+  }
+  .request-card {
+    padding: 16px;
+  }
+  .request-card-footer {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+}

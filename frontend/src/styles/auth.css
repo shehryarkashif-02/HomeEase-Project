@@ -244,3 +244,25 @@
     display: none;
   }
 }
+
+@media (max-width: 640px) {
+  .auth-form-panel {
+    padding: 24px 14px;
+    align-items: flex-start;
+  }
+  .auth-card-modern {
+    padding: 26px 18px;
+    border-radius: 18px;
+  }
+  .acm-header h2 {
+    font-size: 22px;
+  }
+  .auth-row-2 {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .role-btn {
+    font-size: 12px;
+    padding: 8px 6px;
+  }
+}

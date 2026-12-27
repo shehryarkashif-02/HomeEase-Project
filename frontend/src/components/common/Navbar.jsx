@@ -128,6 +128,16 @@ export default function Navbar({ toggleSidebar, isPublicOverlay, sidebarCollapse
             </Link>
           ) : (
             <div className="dashboard-title-box">
+              {toggleSidebar && (
+                <button
+                  type="button"
+                  className="dashboard-mobile-menu-btn"
+                  onClick={toggleSidebar}
+                  aria-label="Open navigation menu"
+                >
+                  <FiMenu />
+                </button>
+              )}
               <h2 className="dashboard-role-heading">
                 {getPageTitle(location.pathname, user?.role)}
               </h2>
@@ -251,13 +261,16 @@ export default function Navbar({ toggleSidebar, isPublicOverlay, sidebarCollapse
             </div>
           )}
 
-          {/* Mobile Menu Toggle Button */}
-          <button
-            className="mobile-hamburger"
-            onClick={() => setMobileMenuOpen((prev) => !prev)}
-          >
-            {mobileMenuOpen ? <FiX /> : <FiMenu />}
-          </button>
+          {/* Mobile Menu Toggle Button (Public pages only; Dashboard uses left sidebar toggle) */}
+          {isPublicPage && (
+            <button
+              className="mobile-hamburger"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              aria-label="Toggle navigation menu"
+            >
+              {mobileMenuOpen ? <FiX /> : <FiMenu />}
+            </button>
+          )}
         </div>
       </div>
 

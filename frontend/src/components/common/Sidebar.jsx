@@ -18,11 +18,12 @@ import {
   FiPlusCircle,
   FiChevronLeft,
   FiChevronRight,
-  FiCheckCircle
+  FiCheckCircle,
+  FiX
 } from "react-icons/fi";
 import "../../styles/sidebar.css";
 
-export default function Sidebar({ collapsed, toggleSidebar }) {
+export default function Sidebar({ collapsed, toggleSidebar, mobileOpen, closeMobileSidebar }) {
   const { user, logout } = useAuth();
   const location = useLocation();
   const navigate = useNavigate();
@@ -77,10 +78,10 @@ export default function Sidebar({ collapsed, toggleSidebar }) {
 
   return (
     <>
-      <aside className={`sidebar ${collapsed ? "collapsed" : ""}`}>
+      <aside className={`sidebar ${collapsed ? "collapsed" : ""} ${mobileOpen ? "mobile-open" : ""}`}>
         {/* Top Brand Header with Embedded Sidebar Collapse Button */}
         <div className="sidebar-brand-header">
-          <Link to="/" className="sidebar-brand-link">
+          <Link to="/" className="sidebar-brand-link" onClick={closeMobileSidebar}>
             <img src="/logo.svg" alt="HomeEase Logo" className="brand-logo" />
             {!collapsed && (
               <div className="brand-title-group">
@@ -91,8 +92,14 @@ export default function Sidebar({ collapsed, toggleSidebar }) {
           </Link>
 
           {toggleSidebar && (
-            <button className="sidebar-collapse-btn" onClick={toggleSidebar} title={collapsed ? "Expand Sidebar" : "Collapse Sidebar"}>
+            <button className="sidebar-collapse-btn desktop-only-collapse" onClick={toggleSidebar} title={collapsed ? "Expand Sidebar" : "Collapse Sidebar"}>
               {collapsed ? <FiChevronRight /> : <FiChevronLeft />}
+            </button>
+          )}
+
+          {closeMobileSidebar && (
+            <button className="sidebar-collapse-btn mobile-only-close" onClick={closeMobileSidebar} aria-label="Close navigation menu">
+              <FiX />
             </button>
           )}
         </div>
@@ -103,7 +110,7 @@ export default function Sidebar({ collapsed, toggleSidebar }) {
             const isActive = location.pathname === item.link;
             return (
               <li key={item.link} className={`sidebar-item ${isActive ? "active" : ""}`}>
-                <Link to={item.link}>
+                <Link to={item.link} onClick={closeMobileSidebar}>
                   <span className="sidebar-icon">{item.icon}</span>
                   {!collapsed && <span className="sidebar-text">{item.name}</span>}
                 </Link>

@@ -1,16 +1,16 @@
 // backend/config/db.js
-// PostgreSQL Connection Pool (Railway Postgres / Local Postgres)
+// Local / Production PostgreSQL Connection Pool
 // Provides a MySQL2-compatible query/execute interface ([rows, meta]) with automatic ? -> $1 conversion
 const path = require("path");
 require("dotenv").config({ path: path.join(__dirname, "..", ".env") });
 const { Pool } = require("pg");
 
-const connectionString = process.env.DATABASE_URL || process.env.DATABASE_PUBLIC_URL;
+const connectionString =
+  process.env.DATABASE_URL || "postgresql://postgres:postgres@localhost:5432/homeease";
 const isLocal =
   !connectionString ||
   connectionString.includes("localhost") ||
-  connectionString.includes("127.0.0.1") ||
-  connectionString.includes(".railway.internal");
+  connectionString.includes("127.0.0.1");
 
 const pgPool = new Pool({
   connectionString,

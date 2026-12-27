@@ -34,9 +34,22 @@
   width: 100%;
 }
 
+.dashboard-mobile-backdrop {
+  display: none;
+}
+
 @media (max-width: 968px) {
+  .dashboard-mobile-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(2px);
+    z-index: 1050;
+  }
   .layout-main, .layout-main.sidebar-collapsed {
     margin-left: 0;
-    padding: 20px 16px;
+    padding: 18px 14px 32px 14px;
+    overflow-x: hidden;
   }
 }

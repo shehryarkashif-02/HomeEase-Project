@@ -29,7 +29,7 @@ app.use(morgan("dev"));  // Logs HTTP requests in development format
 // Test PostgreSQL connection & auto-initialize schema on startup
 initPostgres();
 
-// Basic route & healthcheck for Railway
+// Basic route & healthcheck
 app.get("/", (req, res) => {
   res.send("✅ HomeEase PostgreSQL backend is running!");
 });

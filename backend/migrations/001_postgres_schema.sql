@@ -1,5 +1,5 @@
 -- ============================================================================
--- HomeEase Complete PostgreSQL Schema (Idempotent — Safe for Railway Postgres)
+-- HomeEase Complete PostgreSQL Schema (Idempotent)
 -- ============================================================================
 
 CREATE TABLE IF NOT EXISTS users (
