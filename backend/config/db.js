@@ -1,6 +1,8 @@
 // backend/config/db.js
 // PostgreSQL Connection Pool (Railway Postgres / Local Postgres)
 // Provides a MySQL2-compatible query/execute interface ([rows, meta]) with automatic ? -> $1 conversion
+const path = require("path");
+require("dotenv").config({ path: path.join(__dirname, "..", ".env") });
 const { Pool } = require("pg");
 
 const connectionString = process.env.DATABASE_URL || process.env.DATABASE_PUBLIC_URL;
