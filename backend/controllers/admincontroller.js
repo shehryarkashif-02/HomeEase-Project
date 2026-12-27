@@ -20,7 +20,7 @@ const getTopEmployeesOfMonth = async (req, res) => {
         COUNT(f.id) AS total_feedbacks
       FROM feedback f
       JOIN users u ON f.employee_id = u.id
-      WHERE f.createdAt BETWEEN ? AND ?
+      WHERE f.created_at BETWEEN ? AND ?
       GROUP BY f.employee_id
       ORDER BY average_rating DESC
       LIMIT 5;

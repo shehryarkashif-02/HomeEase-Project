@@ -1,44 +1,129 @@
+// backend/routes/adminRoutes.js
+// Complete Enterprise Admin API Router (RBAC Protected)
 const express = require("express");
 const pool = require("../config/db");
 const router = express.Router();
-const authMiddleware = require("../middleware/auth");
+const verifyToken = require("../middleware/verifyToken");
 const adminMiddleware = require("../middleware/adminMiddleware");
+const { requirePermission } = adminMiddleware;
 
-// Controller methods
-const { getTopEmployeesOfMonth, declareEmployeeOfTheMonth } = require('../controllers/admincontroller');
+// Controllers
+const { getTopEmployeesOfMonth, declareEmployeeOfTheMonth } = require("../controllers/admincontroller");
+const { getDashboardAnalytics } = require("../controllers/adminAnalyticsController");
+const {
+  listUsers,
+  getUserProfile,
+  createUserByAdmin,
+  updateUserByAdmin,
+  updateUserStatus,
+  deleteUserSafely,
+  listEmployees,
+  listEmployers,
+} = require("../controllers/adminPeopleController");
+const {
+  listServicesAdmin,
+  createServiceAdmin,
+  updateServiceAdmin,
+  listBookingsAdmin,
+  updateBookingStatusAdmin,
+  listContractsAdmin,
+  updateContractAdmin,
+  downloadContractAdmin,
+  listAttendanceAdmin,
+  correctAttendanceAdmin,
+  listLeavesAdmin,
+  decideLeaveAdmin,
+} = require("../controllers/adminOperationsController");
+const {
+  listPaymentsAdmin,
+  settlePaymentAdmin,
+  listVerificationsAdmin,
+  streamDocumentFile,
+  decideVerificationAdmin,
+} = require("../controllers/adminFinanceVerifyController");
+const {
+  listReviewsAdmin,
+  deleteReviewAdmin,
+  listComplaintsAdmin,
+  updateComplaintAdmin,
+  listNotificationsAdmin,
+  broadcastNotificationAdmin,
+  generateReportAdmin,
+  listAdminAccounts,
+  updateAdminRole,
+  listAuditLogsAdmin,
+  getPlatformSettings,
+  updatePlatformSettings,
+} = require("../controllers/adminGovernanceController");
 
-// ============================
-// User Management
-// ============================
-router.get("/users", authMiddleware, adminMiddleware, async (req, res) => {
-  try {
-    const [rows] = await pool.query("SELECT id, name, email, role, city, created_at FROM users");
-    res.json(rows);
-  } catch (err) {
-    console.error(err);
-    res.status(500).json({ message: "Server error" });
-  }
-});
+// Enforce authentication + admin role across all routes in this router
+router.use(verifyToken, adminMiddleware);
 
-router.delete("/users/:id", authMiddleware, adminMiddleware, async (req, res) => {
-  try {
-    const userId = req.params.id;
-    const [r] = await pool.query("DELETE FROM users WHERE id = ?", [userId]);
-    if (r.affectedRows === 0) return res.status(404).json({ message: "User not found" });
-    res.json({ message: "User deleted successfully" });
-  } catch (err) {
-    console.error(err);
-    res.status(500).json({ message: "Server error" });
-  }
-});
+// ==================== PHASE 3: ANALYTICS ====================
+router.get("/analytics/overview", requirePermission("dashboard.view"), getDashboardAnalytics);
 
-// ============================
-// Jobs Management
-// ============================
-router.get("/jobs", authMiddleware, adminMiddleware, async (req, res) => {
+// ==================== PHASE 4: USERS, EMPLOYEES, EMPLOYERS ====================
+router.get("/users", requirePermission("users.view"), listUsers);
+router.get("/users/:id/profile", requirePermission("users.view"), getUserProfile);
+router.post("/users", requirePermission("users.edit"), createUserByAdmin);
+router.put("/users/:id", requirePermission("users.edit"), updateUserByAdmin);
+router.patch("/users/:id/status", requirePermission("users.edit"), updateUserStatus);
+router.delete("/users/:id", requirePermission("users.delete"), deleteUserSafely);
+
+router.get("/employees", requirePermission("employees.view"), listEmployees);
+router.get("/employers", requirePermission("employers.view"), listEmployers);
+
+// ==================== PHASE 5 & 6: OPERATIONS ====================
+router.get("/services", requirePermission("services.view"), listServicesAdmin);
+router.post("/services", requirePermission("services.manage"), createServiceAdmin);
+router.put("/services/:id", requirePermission("services.manage"), updateServiceAdmin);
+
+router.get("/bookings", requirePermission("bookings.view"), listBookingsAdmin);
+router.patch("/bookings/:id/status", requirePermission("bookings.manage"), updateBookingStatusAdmin);
+
+router.get("/contracts", requirePermission("contracts.view"), listContractsAdmin);
+router.patch("/contracts/:id", requirePermission("contracts.manage"), updateContractAdmin);
+router.get("/contracts/:id/download", requirePermission("contracts.view"), downloadContractAdmin);
+
+router.get("/attendance", requirePermission("attendance.view"), listAttendanceAdmin);
+router.put("/attendance/:id", requirePermission("attendance.manage"), correctAttendanceAdmin);
+
+router.get("/leaves", requirePermission("leaves.view"), listLeavesAdmin);
+router.patch("/leaves/:id/decision", requirePermission("leaves.approve"), decideLeaveAdmin);
+
+// ==================== PHASE 7 & 8: FINANCE & VERIFICATION ====================
+router.get("/payments", requirePermission("finance.view"), listPaymentsAdmin);
+router.post("/payments/:id/settle", requirePermission("finance.settle"), settlePaymentAdmin);
+
+router.get("/verifications", requirePermission("verifications.view"), listVerificationsAdmin);
+router.get("/documents/:id/file", requirePermission("verifications.view"), streamDocumentFile);
+router.post("/verifications/:id/decision", requirePermission("verifications.approve"), decideVerificationAdmin);
+
+// ==================== PHASE 9, 10, 11: GOVERNANCE ====================
+router.get("/reviews", requirePermission("reviews.view"), listReviewsAdmin);
+router.delete("/reviews/:id", requirePermission("reviews.moderate"), deleteReviewAdmin);
+
+router.get("/complaints", requirePermission("complaints.view"), listComplaintsAdmin);
+router.patch("/complaints/:id", requirePermission("complaints.manage"), updateComplaintAdmin);
+
+router.get("/notifications", requirePermission("notifications.view"), listNotificationsAdmin);
+router.post("/notifications/send", requirePermission("notifications.send"), broadcastNotificationAdmin);
+
+router.get("/reports/:type", requirePermission("reports.view"), generateReportAdmin);
+
+router.get("/admins", requirePermission("admins.view"), listAdminAccounts);
+router.patch("/admins/:id/role", requirePermission("admins.manage"), updateAdminRole);
+
+router.get("/audit-logs", requirePermission("audit_logs.view"), listAuditLogsAdmin);
+
+router.get("/settings", requirePermission("settings.view"), getPlatformSettings);
+router.put("/settings", requirePermission("settings.manage"), updatePlatformSettings);
+
+// ==================== PRESERVED LEGACY ADMIN ENDPOINTS ====================
+router.get("/jobs", requirePermission("jobs.view"), async (req, res) => {
   try {
     const [rows] = await pool.query(
-      `SELECT j.id, j.description, j.city, j.status, u.name AS employer, s.name AS service
+      `SELECT j.id, j.description, j.city, j.status, j.created_at, u.name AS employer, s.name AS service
        FROM jobs j
        JOIN users u ON j.employer_id = u.id
        JOIN services s ON j.service_id = s.id
@@ -46,175 +131,14 @@ router.get("/jobs", authMiddleware, adminMiddleware, async (req, res) => {
     );
     res.json(rows);
   } catch (err) {
-    console.error(err);
     res.status(500).json({ message: "Server error" });
   }
 });
 
-// ============================
-// Employee of the Month
-// ============================
-router.get('/top-employees', authMiddleware, adminMiddleware, getTopEmployeesOfMonth);
+router.get("/top-employees", requirePermission("dashboard.view"), getTopEmployeesOfMonth);
+router.post("/declare-employee-of-the-month", requirePermission("employees.edit"), declareEmployeeOfTheMonth);
 
-router.post('/declare-employee-of-the-month', authMiddleware, adminMiddleware, declareEmployeeOfTheMonth);
-
-// ============================
-// Document Management
-// ============================
-router.get("/documents", authMiddleware, adminMiddleware, async (req, res) => {
-  try {
-    const status = req.query.status; // optional filter
-    let query = `
-      SELECT d.id, d.user_id, u.name, u.role, d.doc_type, d.doc_number, d.doc_image, d.status, d.uploaded_at
-      FROM user_documents d
-      JOIN users u ON d.user_id = u.id
-    `;
-    const params = [];
-
-    if (status) {
-      query += " WHERE d.status = ?";
-      params.push(status);
-    }
-
-    query += " ORDER BY d.uploaded_at DESC";
-
-    const [rows] = await pool.query(query, params);
-    res.json(rows);
-  } catch (err) {
-    console.error("Fetch documents error:", err);
-    res.status(500).json({ message: "Server error" });
-  }
-});
-
-// POST verify or reject a document (with audit + notifications)
-router.post("/documents/:id/verify", authMiddleware, adminMiddleware, async (req, res) => {
-  try {
-    const docId = req.params.id;
-    const { action, notes } = req.body;
-
-    if (!["verify", "reject"].includes(action)) {
-      return res.status(400).json({ message: "Invalid action (use verify/reject)" });
-    }
-
-    const status = action === "verify" ? "verified" : "rejected";
-
-    // Update status in user_documents
-    const [result] = await pool.query(
-      `UPDATE user_documents SET status = ? WHERE id = ?`,
-      [status, docId]
-    );
-
-    if (result.affectedRows === 0) {
-      return res.status(404).json({ message: "Document not found" });
-    }
-
-    // Insert into audit log
-    await pool.query(
-      `INSERT INTO document_audit (document_id, admin_id, action, notes) 
-       VALUES (?, ?, ?, ?)`,
-      [docId, req.user.id, status, notes || null]
-    );
-
-    // Fetch document details
-    const [docRows] = await pool.query(
-      `SELECT user_id, doc_type FROM user_documents WHERE id = ?`,
-      [docId]
-    );
-    if (docRows.length) {
-      const docOwnerId = docRows[0].user_id;
-      const docType = docRows[0].doc_type;
-
-      // Insert notification for user
-      await pool.query("INSERT INTO notifications (user_id, message) VALUES (?, ?)", [
-        docOwnerId,
-        status === "verified"
-          ? `Your ${docType} has been verified by admin.`
-          : `Your ${docType} verification was rejected. Notes: ${notes || "No reason provided"}.`
-      ]);
-
-      // If CNIC verified, update user table
-      if (docType === "cnic" && status === "verified") {
-        await pool.query(
-          `UPDATE users 
-           SET cnic_verified = 'verified', cnic_verified_at = NOW(), cnic_verifier_id = ? 
-           WHERE id = ?`,
-          [req.user.id, docOwnerId]
-        );
-      }
-    }
-
-    res.json({ message: `Document ${status}`, notes });
-  } catch (err) {
-    console.error("Verify doc error:", err);
-    res.status(500).json({ message: "Server error" });
-  }
-});
-
-// ============================
-// Reports / Analytics
-// ============================
-router.get("/reports/top-service", authMiddleware, adminMiddleware, async (req, res) => {
-  try {
-    const [rows] = await pool.query(
-      `SELECT s.name AS service, COUNT(b.id) AS bookings
-       FROM bookings b
-       JOIN jobs j ON b.job_id = j.id
-       JOIN services s ON j.service_id = s.id
-       GROUP BY s.id
-       ORDER BY bookings DESC
-       LIMIT 1`
-    );
-    res.json(rows[0] || { message: "No data" });
-  } catch (err) {
-    console.error(err);
-    res.status(500).json({ message: "Server error" });
-  }
-});
-
-router.get("/reports/top-employees", authMiddleware, adminMiddleware, async (req, res) => {
-  try {
-    const [rows] = await pool.query(
-      `SELECT u.name, COUNT(b.id) AS total_bookings
-       FROM bookings b
-       JOIN users u ON b.employee_id = u.id
-       WHERE u.role = 'employee'
-       GROUP BY u.id
-       ORDER BY total_bookings DESC
-       LIMIT 5`
-    );
-    res.json(rows);
-  } catch (err) {
-    console.error(err);
-    res.status(500).json({ message: "Server error" });
-  }
-});
-
-router.get("/reports/revenue", authMiddleware, adminMiddleware, async (req, res) => {
-  try {
-    const [rows] = await pool.query(
-      `SELECT SUM(amount) AS total_revenue
-       FROM payments
-       WHERE status = 'completed'`
-    );
-    res.json(rows[0]);
-  } catch (err) {
-    console.error(err);
-    res.status(500).json({ message: "Server error" });
-  }
-});
-
-router.get("/reports/users-count", authMiddleware, adminMiddleware, async (req, res) => {
-  try {
-    const [rows] = await pool.query(
-      `SELECT role, COUNT(*) AS count
-       FROM users
-       GROUP BY role`
-    );
-    res.json(rows);
-  } catch (err) {
-    console.error(err);
-    res.status(500).json({ message: "Server error" });
-  }
-});
+router.get("/documents", requirePermission("verifications.view"), listVerificationsAdmin);
+router.post("/documents/:id/verify", requirePermission("verifications.approve"), decideVerificationAdmin);
 
 module.exports = router;

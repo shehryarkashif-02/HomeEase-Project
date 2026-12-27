@@ -9,7 +9,7 @@
   color: #ffffff;
   padding: 112px 24px 72px 24px;
   overflow: hidden;
-  background-color: #061c1a;
+  background-color: #0e1218;
 }
 
 /* Full-Bleed Background Layer */
@@ -28,7 +28,7 @@
   display: block;
 }
 
-/* Cinematic emerald-tinted gradient: rich dark teal-slate on the left for text, lighter on the right */
+/* Neutral dark charcoal-black gradient overlay so photos stay crisp without greenish tint */
 .hero-bg-overlay {
   position: absolute;
   inset: 0;
@@ -36,15 +36,15 @@
   background:
     linear-gradient(
       100deg,
-      rgba(5, 26, 24, 0.92) 0%,
-      rgba(7, 38, 34, 0.76) 44%,
-      rgba(6, 32, 29, 0.28) 100%
+      rgba(10, 14, 20, 0.9) 0%,
+      rgba(15, 20, 28, 0.72) 44%,
+      rgba(15, 20, 28, 0.26) 100%
     ),
     linear-gradient(
       180deg,
-      rgba(5, 26, 24, 0.52) 0%,
-      rgba(5, 26, 24, 0.06) 35%,
-      rgba(5, 26, 24, 0.78) 100%
+      rgba(10, 14, 20, 0.5) 0%,
+      rgba(10, 14, 20, 0.06) 35%,
+      rgba(10, 14, 20, 0.76) 100%
     );
   pointer-events: none;
 }
@@ -63,7 +63,7 @@
   left: -6%;
   width: 420px;
   height: 420px;
-  background: radial-gradient(circle, rgba(40, 207, 193, 0.24) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(148, 163, 184, 0.12) 0%, transparent 70%);
 }
 
 /* Main Container */

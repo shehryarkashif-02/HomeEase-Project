@@ -4,6 +4,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { useAuth } from "../../context/AuthContext";
 import { useToast } from "../../context/ToastContext";
+import api from "../../services/api";
 import { FiMail, FiLock, FiEye, FiEyeOff, FiShield, FiArrowRight } from "react-icons/fi";
 import "../../styles/auth.css";
 
@@ -20,31 +21,34 @@ export default function Login() {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
 
-    setTimeout(() => {
-      login("mock-token-jwt-12345", {
-        id: 1,
-        name: form.email.split("@")[0] || "Demo User",
+    try {
+      const res = await api.post("/api/auth/login", {
         email: form.email,
-        role: form.role
+        password: form.password,
       });
+      const { token, user } = res.data;
+      login(token, user);
 
-      showToast(`Welcome back! Logged in as ${form.role.toUpperCase()}`, "success");
-      setLoading(false);
+      const resolvedRole = user?.role || form.role;
+      showToast(`Welcome back, ${user?.name || "User"}!`, "success");
 
-      if (form.role === "employer") {
-        navigate("/employer/dashboard");
-      } else if (form.role === "employee") {
-        navigate("/employee/dashboard");
-      } else if (form.role === "admin") {
+      if (resolvedRole === "admin") {
         navigate("/admin/dashboard");
+      } else if (resolvedRole === "employee") {
+        navigate("/employee/dashboard");
       } else {
         navigate("/employer/dashboard");
       }
-    }, 600);
+    } catch (err) {
+      const msg = err?.response?.data?.message || "Login failed. Please check your credentials and server connection.";
+      showToast(msg, "error");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (

@@ -1,5 +1,5 @@
 // backend/controllers/contractController.js
-const { createContract, getUserContracts, updateContractStatus } = require("../models/contractModel");
+const { createContract, getUserContracts, updateContractStatus } = require("../models/contractModels");
 const pdfGenerator = require("../utils/pdfGenerator"); // Utility for generating PDF
 
 // Employer creates a contract for the employee

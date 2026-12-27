@@ -1,8 +1,9 @@
 // backend/routes/userRoutes.js
 const express = require("express");
+const bcrypt = require("bcryptjs");
 const router = express.Router();
 const { registerUser, loginUser, updateProfile, approveRejectCNIC } = require("../controllers/usercontroller");
-const authMiddleware = require("../middleware/auth");
+const authMiddleware = require("../middleware/verifyToken");
 const adminMiddleware = require("../middleware/adminMiddleware");
 const pool = require("../config/db");
 

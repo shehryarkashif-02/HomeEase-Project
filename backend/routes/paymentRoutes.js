@@ -2,7 +2,7 @@
 const express = require("express");
 const router = express.Router();
 const { createPaymentRecord, updatePaymentStatusRecord } = require("../controllers/paymentcontroller");
-const authMiddleware = require("../middleware/auth");
+const authMiddleware = require("../middleware/verifyToken");
 
 // POST: Create a payment request (Employer paying Service Provider)
 router.post("/payments", authMiddleware, createPaymentRecord);

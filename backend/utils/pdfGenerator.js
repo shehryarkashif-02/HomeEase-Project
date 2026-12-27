@@ -1,38 +1,68 @@
 // backend/utils/pdfGenerator.js
-const PDFDocument = require("pdfkit");
-const fs = require("fs");
+let PDFDocument = null;
+try {
+  PDFDocument = require("pdfkit");
+} catch {
+  // Optional dependency; falls back to UTF-8 text buffer if pdfkit is not installed
+  PDFDocument = null;
+}
 
-const generateContractPdf = async (contractId, employerName, employeeName, service, salary, jobType, location, startDate, endDate) => {
+const generateContractPdf = async (
+  contractId,
+  employerName,
+  employeeName,
+  service,
+  salary,
+  jobType,
+  location,
+  startDate,
+  endDate
+) => {
+  if (!PDFDocument) {
+    const textContent = [
+      `HOMEEASE SERVICE CONTRACT #${contractId}`,
+      `========================================`,
+      `Employer: ${employerName || "N/A"}`,
+      `Employee: ${employeeName || "N/A"}`,
+      `Service: ${service}`,
+      `Salary: Rs. ${salary}`,
+      `Job Type: ${jobType}`,
+      `Location: ${location}`,
+      `Start Date: ${startDate}`,
+      `End Date: ${endDate}`,
+      ``,
+      `Agreement: This is a contract between the employer and employee for the terms listed above.`,
+    ].join("\n");
+    return Buffer.from(textContent, "utf8");
+  }
+
   return new Promise((resolve, reject) => {
-    const doc = new PDFDocument();
+    try {
+      const doc = new PDFDocument();
+      const buffers = [];
+      doc.on("data", buffers.push.bind(buffers));
+      doc.on("end", () => resolve(Buffer.concat(buffers)));
+      doc.on("error", reject);
 
-    // Create a buffer to store the PDF
-    const buffers = [];
-    doc.on("data", buffers.push.bind(buffers));
-    doc.on("end", () => {
-      const pdfBuffer = Buffer.concat(buffers);
-      resolve(pdfBuffer);
-    });
+      doc
+        .fontSize(12)
+        .text(`Contract ID: ${contractId}`, { underline: true })
+        .moveDown()
+        .text(`Employer: ${employerName}`)
+        .text(`Employee: ${employeeName}`)
+        .text(`Service: ${service}`)
+        .text(`Salary: ${salary}`)
+        .text(`Job Type: ${jobType}`)
+        .text(`Location: ${location}`)
+        .text(`Start Date: ${startDate}`)
+        .text(`End Date: ${endDate}`)
+        .moveDown()
+        .text("Agreement: This is a contract between the employer and employee for the terms listed above.");
 
-    // Set up the document content
-    doc.fontSize(12)
-      .text(`Contract ID: ${contractId}`, { underline: true })
-      .moveDown()
-      .text(`Employer: ${employerName}`)
-      .text(`Employee: ${employeeName}`)
-      .text(`Service: ${service}`)
-      .text(`Salary: ${salary}`)
-      .text(`Job Type: ${jobType}`)
-      .text(`Location: ${location}`)
-      .text(`Start Date: ${startDate}`)
-      .text(`End Date: ${endDate}`)
-      .moveDown();
-
-    doc.text("Agreement: This is a contract between the employer and employee for the terms listed above.")
-      .moveDown();
-
-    // End the document
-    doc.end();
+      doc.end();
+    } catch (err) {
+      reject(err);
+    }
   });
 };
 

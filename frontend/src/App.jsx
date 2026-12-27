@@ -9,6 +9,7 @@ import { TaskProvider } from "./context/TaskContext";
 // Layouts
 import PublicLayout from "./layouts/PublicLayout";
 import DashboardLayout from "./layouts/DashboardLayout";
+import AdminLayout from "./layouts/AdminLayout";
 import ProtectedRoute from "./components/ProtectedRoute";
 import ErrorBoundary from "./components/ErrorBoundary";
 
@@ -42,10 +43,26 @@ import HireEmployee from "./pages/employer/HireEmployee";
 import Payments from "./pages/employer/Payments";
 import MyBookings from "./pages/employer/MyBookings";
 
-// Admin Module Pages
+// Admin Module Pages (Phases 3–11 Complete)
 import AdminDashboard from "./pages/admin/AdminDashboard";
+import UsersManagement from "./pages/admin/UsersManagement";
+import EmployeesManagement from "./pages/admin/EmployeesManagement";
+import EmployersManagement from "./pages/admin/EmployersManagement";
 import VerifyCNIC from "./pages/admin/VerifyCNIC";
 import VerifyDocs from "./pages/admin/VerifyDocs";
+import ServicesManagement from "./pages/admin/ServicesManagement";
+import BookingsManagement from "./pages/admin/BookingsManagement";
+import ContractsManagement from "./pages/admin/ContractsManagement";
+import AttendanceManagement from "./pages/admin/AttendanceManagement";
+import LeaveManagement from "./pages/admin/LeaveManagement";
+import FinancePayments from "./pages/admin/FinancePayments";
+import ReviewsManagement from "./pages/admin/ReviewsManagement";
+import ComplaintsSupport from "./pages/admin/ComplaintsSupport";
+import NotificationsCenter from "./pages/admin/NotificationsCenter";
+import ReportsExports from "./pages/admin/ReportsExports";
+import AdminAccounts from "./pages/admin/AdminAccounts";
+import AuditLogs from "./pages/admin/AuditLogs";
+import PlatformSettings from "./pages/admin/PlatformSettings";
 
 // Global Theme Styles
 import "./styles/theme.css";
@@ -102,14 +119,27 @@ export default function App() {
             <Route path="/employee/leave-request" element={<ProtectedRoute><DashboardLayout><LeaveRequestPage /></DashboardLayout></ProtectedRoute>} />
             <Route path="/employee/payment-history" element={<ProtectedRoute><DashboardLayout><PaymentHistory /></DashboardLayout></ProtectedRoute>} />
 
-            {/* ADMIN DASHBOARD ROUTES (DashboardLayout) */}
-            <Route path="/admin/dashboard" element={<ProtectedRoute><DashboardLayout><AdminDashboard /></DashboardLayout></ProtectedRoute>} />
-            <Route path="/admin/users" element={<ProtectedRoute><DashboardLayout><AdminDashboard /></DashboardLayout></ProtectedRoute>} />
-            <Route path="/admin/verify-cnic" element={<ProtectedRoute><DashboardLayout><VerifyCNIC /></DashboardLayout></ProtectedRoute>} />
-            <Route path="/admin/verify-docs" element={<ProtectedRoute><DashboardLayout><VerifyDocs /></DashboardLayout></ProtectedRoute>} />
-            <Route path="/admin/payments" element={<ProtectedRoute><DashboardLayout><Payments /></DashboardLayout></ProtectedRoute>} />
-            <Route path="/admin/profile" element={<ProtectedRoute><DashboardLayout><EmployerProfile /></DashboardLayout></ProtectedRoute>} />
-            <Route path="/admin/settings" element={<ProtectedRoute><DashboardLayout><EmployerProfile /></DashboardLayout></ProtectedRoute>} />
+            {/* ADMIN DASHBOARD ROUTES (Dedicated AdminLayout — All 17 Live Modules) */}
+            <Route path="/admin/dashboard" element={<ProtectedRoute><AdminLayout><AdminDashboard /></AdminLayout></ProtectedRoute>} />
+            <Route path="/admin/users" element={<ProtectedRoute><AdminLayout><UsersManagement /></AdminLayout></ProtectedRoute>} />
+            <Route path="/admin/employees" element={<ProtectedRoute><AdminLayout><EmployeesManagement /></AdminLayout></ProtectedRoute>} />
+            <Route path="/admin/employers" element={<ProtectedRoute><AdminLayout><EmployersManagement /></AdminLayout></ProtectedRoute>} />
+            <Route path="/admin/verify-cnic" element={<ProtectedRoute><AdminLayout><VerifyCNIC /></AdminLayout></ProtectedRoute>} />
+            <Route path="/admin/verify-docs" element={<ProtectedRoute><AdminLayout><VerifyDocs /></AdminLayout></ProtectedRoute>} />
+            <Route path="/admin/services" element={<ProtectedRoute><AdminLayout><ServicesManagement /></AdminLayout></ProtectedRoute>} />
+            <Route path="/admin/bookings" element={<ProtectedRoute><AdminLayout><BookingsManagement /></AdminLayout></ProtectedRoute>} />
+            <Route path="/admin/contracts" element={<ProtectedRoute><AdminLayout><ContractsManagement /></AdminLayout></ProtectedRoute>} />
+            <Route path="/admin/attendance" element={<ProtectedRoute><AdminLayout><AttendanceManagement /></AdminLayout></ProtectedRoute>} />
+            <Route path="/admin/leaves" element={<ProtectedRoute><AdminLayout><LeaveManagement /></AdminLayout></ProtectedRoute>} />
+            <Route path="/admin/payments" element={<ProtectedRoute><AdminLayout><FinancePayments /></AdminLayout></ProtectedRoute>} />
+            <Route path="/admin/reviews" element={<ProtectedRoute><AdminLayout><ReviewsManagement /></AdminLayout></ProtectedRoute>} />
+            <Route path="/admin/complaints" element={<ProtectedRoute><AdminLayout><ComplaintsSupport /></AdminLayout></ProtectedRoute>} />
+            <Route path="/admin/notifications" element={<ProtectedRoute><AdminLayout><NotificationsCenter /></AdminLayout></ProtectedRoute>} />
+            <Route path="/admin/reports" element={<ProtectedRoute><AdminLayout><ReportsExports /></AdminLayout></ProtectedRoute>} />
+            <Route path="/admin/admins" element={<ProtectedRoute><AdminLayout><AdminAccounts /></AdminLayout></ProtectedRoute>} />
+            <Route path="/admin/audit-logs" element={<ProtectedRoute><AdminLayout><AuditLogs /></AdminLayout></ProtectedRoute>} />
+            <Route path="/admin/profile" element={<ProtectedRoute><AdminLayout><EmployerProfile /></AdminLayout></ProtectedRoute>} />
+            <Route path="/admin/settings" element={<ProtectedRoute><AdminLayout><PlatformSettings /></AdminLayout></ProtectedRoute>} />
 
             {/* Fallback 404 Route */}
             <Route

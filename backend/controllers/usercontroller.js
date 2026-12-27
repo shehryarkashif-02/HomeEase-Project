@@ -2,9 +2,7 @@
 const pool = require("../config/db");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
-
-// Get JWT secret from environment or fallback
-const JWT_SECRET = process.env.JWT_SECRET || "homeease_secret";
+const { JWT_SECRET, JWT_EXPIRES_IN } = require("../config/jwt");
 
 // ============================
 // REGISTER USER (Simplified sign-up)
@@ -73,17 +71,22 @@ const loginUser = async (req, res) => {
       return res.status(400).json({ message: "Invalid email or password" });
 
     const user = rows[0];
+    if (user.status === "suspended") {
+      return res.status(403).json({ message: "Account is suspended. Please contact support." });
+    }
 
     // Password check
     const isMatch = await bcrypt.compare(password, user.password);
     if (!isMatch)
       return res.status(400).json({ message: "Invalid email or password" });
 
+    const adminRole = user.admin_role || (user.role === "admin" ? "super_admin" : null);
+
     // IMPORTANT: Token valid for 7 days (NOT 5 minutes)
     const token = jwt.sign(
-      { id: user.id, role: user.role, email: user.email },
+      { id: user.id, role: user.role, admin_role: adminRole, name: user.name, email: user.email },
       JWT_SECRET,
-      { expiresIn: "7d" }
+      { expiresIn: JWT_EXPIRES_IN }
     );
 
     res.json({
@@ -92,7 +95,9 @@ const loginUser = async (req, res) => {
       user: {
         id: user.id,
         name: user.name,
+        email: user.email,
         role: user.role,
+        admin_role: adminRole,
         employment_type: user.employment_type,
         city: user.city
       }

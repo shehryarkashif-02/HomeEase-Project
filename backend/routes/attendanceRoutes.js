@@ -1,7 +1,7 @@
 // routes/attendanceRoutes.js
 const express = require("express");
 const router = express.Router();
-const authMiddleware = require("../middleware/auth");
+const authMiddleware = require("../middleware/verifyToken");
 const adminMiddleware = require("../middleware/adminMiddleware");
 const pool = require("../config/db");
 

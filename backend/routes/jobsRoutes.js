@@ -1,6 +1,6 @@
 const express = require('express');
 const { postJob, getAvailableJobs, changeJobStatus } = require('../controllers/jobcontroller');
-const authMiddleware = require('../middleware/auth'); // Ensure only authenticated users can post jobs
+const authMiddleware = require('../middleware/verifyToken'); // Ensure only authenticated users can post jobs
 const router = express.Router();
 
 // POST: Create a new job (Only employers can post jobs)

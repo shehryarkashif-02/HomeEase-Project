@@ -2,7 +2,7 @@
 const express = require("express");
 const router = express.Router();
 const { addService, getUserServices, removeService } = require("../controllers/servicecontroller");
-const authMiddleware = require("../middleware/auth");
+const authMiddleware = require("../middleware/verifyToken");
 
 // Add a new service
 router.post("/me/services", authMiddleware, addService);

@@ -2,7 +2,7 @@
 const express = require("express");
 const router = express.Router();
 const { requestLeave, getEmployeeLeaves, manageLeaveRequest } = require("../controllers/leavecontroller");
-const authMiddleware = require("../middleware/auth");
+const authMiddleware = require("../middleware/verifyToken");
 const adminMiddleware = require("../middleware/adminMiddleware");
 
 // POST: Employee requests leave

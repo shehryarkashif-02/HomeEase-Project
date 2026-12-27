@@ -11,12 +11,14 @@ const helmet = require("helmet");
 const morgan = require("morgan");
 const http = require('http');  // Needed for Socket.io integration
 const socketIo = require('socket.io');  // Socket.io for real-time notifications
-const pool = require("./config/db");  // MySQL connection pool (mysql2/promise)
+const pool = require("./config/db");  // PostgreSQL connection pool (pg)
+const { initPostgres } = require("./scripts/initPostgres");
 
 // Initialize the Express app
 const app = express();
 const server = http.createServer(app);  // Create HTTP server for socket.io
 const io = socketIo(server);  // Initialize Socket.io
+app.set("io", io);
 
 // Middleware Setup
 app.use(helmet());  // Adds security-related HTTP headers
@@ -24,17 +26,21 @@ app.use(cors());  // Enables Cross-Origin Request Sharing (CORS)
 app.use(express.json());  // Parses incoming JSON requests
 app.use(morgan("dev"));  // Logs HTTP requests in development format
 
-// Test DB connection (mysql2/promise)
-pool.getConnection()
-  .then(connection => {
-    console.log("✅ MySQL connected");
-    connection.release();  // Release the connection back to the pool
-  })
-  .catch(err => console.error("❌ DB connection error:", err.message));
+// Test PostgreSQL connection & auto-initialize schema on startup
+initPostgres();
 
-// Basic route for testing
+// Basic route & healthcheck for Railway
 app.get("/", (req, res) => {
-  res.send("✅ HomeEase backend is running!");
+  res.send("✅ HomeEase PostgreSQL backend is running!");
+});
+
+app.get("/api/health", async (req, res) => {
+  try {
+    await pool.query("SELECT 1 AS ok");
+    res.json({ status: "ok", database: "postgresql", timestamp: new Date().toISOString() });
+  } catch (err) {
+    res.status(503).json({ status: "degraded", database: "disconnected", error: err.message });
+  }
 });
 
 // Import Routes
@@ -70,6 +76,12 @@ app.use("/api/admin", adminRoutes);
 
 const attendanceRoutes = require("./routes/attendanceRoutes");
 app.use("/api/attendance", attendanceRoutes);
+
+const contractRoutes = require("./routes/contractRoutes");
+app.use("/api/contracts", contractRoutes);
+
+const leaveRoutes = require("./routes/leaveRoutes");
+app.use("/api/leaves", leaveRoutes);
 
 // Real-time notifications with Socket.io
 io.on('connection', (socket) => {

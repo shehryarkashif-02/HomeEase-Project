@@ -54,7 +54,7 @@ export default function Contact() {
       <section
         style={{
           ...styles.mainSection,
-          backgroundImage: `linear-gradient(135deg, rgba(5, 28, 25, 0.88) 0%, rgba(0, 66, 56, 0.86) 100%), url(${heroBgImg})`,
+          backgroundImage: `linear-gradient(135deg, rgba(12, 16, 23, 0.86) 0%, rgba(17, 24, 39, 0.84) 100%), url(${heroBgImg})`,
         }}
       >
         <div style={styles.container}>
@@ -196,13 +196,13 @@ const styles = {
     boxShadow: "0 24px 48px rgba(0, 0, 0, 0.28)",
   },
   infoBox: {
-    backgroundColor: "rgba(6, 30, 28, 0.84)",
+    backgroundColor: "rgba(17, 24, 39, 0.88)",
     backdropFilter: "blur(20px)",
     WebkitBackdropFilter: "blur(20px)",
-    border: "1px solid rgba(40, 207, 193, 0.24)",
+    border: "1px solid rgba(255, 255, 255, 0.12)",
     padding: "40px",
     borderRadius: "24px",
-    boxShadow: "0 24px 48px rgba(4, 24, 22, 0.35)",
+    boxShadow: "0 24px 48px rgba(0, 0, 0, 0.35)",
     display: "flex",
     flexDirection: "column",
     justifyContent: "center",
