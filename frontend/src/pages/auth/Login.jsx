@@ -160,34 +160,6 @@ export default function Login() {
               </div>
             </div>
 
-            {/* Demo Quick Logins */}
-            <div className="demo-credentials-box">
-              <span className="dcb-title">Demo Credentials (Click to Autofill):</span>
-              <div className="dcb-pills">
-                <button
-                  type="button"
-                  className="dcb-pill"
-                  onClick={() => setForm({ email: "employer@test.com", password: "password123", role: "employer" })}
-                >
-                  Employer Demo
-                </button>
-                <button
-                  type="button"
-                  className="dcb-pill"
-                  onClick={() => setForm({ email: "employee@test.com", password: "password123", role: "employee" })}
-                >
-                  Employee Demo
-                </button>
-                <button
-                  type="button"
-                  className="dcb-pill"
-                  onClick={() => setForm({ email: "admin@test.com", password: "admin123", role: "admin" })}
-                >
-                  Admin Demo
-                </button>
-              </div>
-            </div>
-
             <button type="submit" className="he-btn he-btn-primary full-btn" disabled={loading}>
               {loading ? "Logging in..." : "Log In to Account"} <FiArrowRight />
             </button>

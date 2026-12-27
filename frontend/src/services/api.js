@@ -6,12 +6,33 @@ const api = axios.create({
   timeout: 15000,
 });
 
-// (Optional) intercept responses to handle 401 globally
+// Always attach the latest JWT from localStorage
+api.interceptors.request.use((config) => {
+  const token = localStorage.getItem("token");
+  if (token && !config.headers?.Authorization) {
+    config.headers = config.headers || {};
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+  return config;
+});
+
+// Handle expired/invalid tokens cleanly on protected API calls
 api.interceptors.response.use(
   (res) => res,
   (err) => {
-    if (err.response && err.response.status === 401) {
-      // optionally handle token expired logic here (e.g., redirect to login)
+    const status = err?.response?.status;
+    const url = err?.config?.url || "";
+    const isAuthEndpoint = url.includes("/api/auth/login") || url.includes("/api/auth/register");
+
+    if (status === 401 && !isAuthEndpoint) {
+      localStorage.removeItem("token");
+      localStorage.removeItem("role");
+      localStorage.removeItem("userName");
+      localStorage.removeItem("userEmail");
+      localStorage.removeItem("isLoggedIn");
+      if (typeof window !== "undefined" && window.location.pathname !== "/login") {
+        window.location.href = "/login";
+      }
     }
     return Promise.reject(err);
   }
