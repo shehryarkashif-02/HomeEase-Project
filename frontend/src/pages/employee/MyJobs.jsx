@@ -1,48 +1,63 @@
 // frontend/src/pages/employee/MyJobs.jsx
-import React, { useState } from "react";
-import { useToast } from "../../context/ToastContext";
-import { FiBriefcase, FiMapPin, FiClock, FiCheckCircle } from "react-icons/fi";
-import "../../styles/dashboard.css";
+import React, { useState, useEffect, useCallback } from "react";
+import { portalApi } from "../../services/portalApi";
+import { extractApiError } from "../../services/adminApi";
+import { DataTable, StatusBadge } from "../../components/admin/ui";
+import { FiRefreshCw } from "react-icons/fi";
+import "../../styles/admin.css";
 
 export default function MyJobs() {
-  const { showToast } = useToast();
+  const [jobs, setJobs] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
-  const jobsList = [
-    { id: 101, title: "Full House Deep Clean", employer: "Ahmed Ali", city: "Islamabad", locality: "F-7/2", time: "09:00 AM - 01:00 PM", pay: "Rs. 25,000/mo", status: "Active" },
-    { id: 102, title: "Kitchen Plumbing Fix", employer: "Usman Ghani", city: "Rawalpindi", locality: "Bahria Town", time: "02:00 PM - 04:00 PM", pay: "Rs. 3,000", status: "Completed" }
+  const load = useCallback(async () => {
+    setLoading(true);
+    setError(null);
+    try {
+      const res = await portalApi.getEmployeeJobs();
+      setJobs(res.data || []);
+    } catch (err) {
+      setError(extractApiError(err, "Unable to fetch your assigned jobs."));
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    load();
+  }, [load]);
+
+  const columns = [
+    { key: "id", header: "Booking", accessor: "id", render: (j) => <strong>#{j.id}</strong> },
+    { key: "service_name", header: "Service", sortable: true, accessor: "service_name" },
+    { key: "employer_name", header: "Employer", sortable: true, accessor: "employer_name" },
+    { key: "employer_phone", header: "Contact", accessor: "employer_phone", render: (j) => j.employer_phone || "—" },
+    { key: "city", header: "City", accessor: "city" },
+    { key: "status", header: "Status", accessor: "status", render: (j) => <StatusBadge status={j.status} /> },
+    { key: "created_at", header: "Assigned On", sortable: true, accessor: "created_at", render: (j) => (j.created_at ? new Date(j.created_at).toLocaleDateString() : "—") },
   ];
 
   return (
     <div className="dashboard-content">
-      <div className="dash-card-header">
+      <div className="adm-page-header" style={{ marginBottom: 0 }}>
         <div>
-          <h2>My Assigned Service Jobs</h2>
-          <p style={{ color: "#64748b", fontSize: "14px" }}>View your active work contracts, schedules, and employer contact details.</p>
+          <h1 className="adm-page-title">My Assigned Service Jobs</h1>
+          <p className="adm-page-subtitle">Active and past household placements assigned to your profile.</p>
         </div>
+        <button type="button" className="adm-btn adm-btn-secondary" onClick={load}><FiRefreshCw /> Refresh</button>
       </div>
 
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: "24px" }}>
-        {jobsList.map((job) => (
-          <div key={job.id} className="he-card-hover" style={{ padding: "24px" }}>
-            <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "12px" }}>
-              <span className={`he-badge ${job.status === "Active" ? "he-badge-success" : "he-badge-info"}`}>{job.status}</span>
-              <strong style={{ color: "#00796b" }}>{job.pay}</strong>
-            </div>
-
-            <h3 style={{ fontSize: "18px", fontWeight: 700, marginBottom: "6px" }}>{job.title}</h3>
-            <p style={{ fontSize: "13px", color: "#64748b", marginBottom: "14px" }}>Employer: {job.employer}</p>
-
-            <div style={{ fontSize: "13px", color: "#475569", display: "flex", flexDirection: "column", gap: "6px", marginBottom: "20px" }}>
-              <span><FiMapPin style={{ color: "#00796b" }} /> {job.locality}, {job.city}</span>
-              <span><FiClock style={{ color: "#3b82f6" }} /> {job.time}</span>
-            </div>
-
-            <button className="he-btn he-btn-outline" style={{ width: "100%" }} onClick={() => showToast(`Job #${job.id} details loaded.`, "info")}>
-              View Contract Details
-            </button>
-          </div>
-        ))}
-      </div>
+      <DataTable
+        columns={columns}
+        data={jobs}
+        loading={loading}
+        error={error}
+        onRetry={load}
+        searchPlaceholder="Search jobs or employers..."
+        emptyTitle="No jobs assigned yet"
+        emptyDescription="When an employer books your profile, your placement details will appear here."
+      />
     </div>
   );
 }

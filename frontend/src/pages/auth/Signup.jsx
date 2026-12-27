@@ -4,6 +4,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { useAuth } from "../../context/AuthContext";
 import { useToast } from "../../context/ToastContext";
+import api from "../../services/api";
 import { FiUser, FiMail, FiLock, FiPhone, FiMapPin, FiEye, FiEyeOff, FiShield, FiArrowRight } from "react-icons/fi";
 import "../../styles/auth.css";
 
@@ -28,28 +29,41 @@ export default function Signup() {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
 
-    setTimeout(() => {
-      login("mock-signup-token-5678", {
-        id: Date.now(),
+    try {
+      await api.post("/api/auth/register", {
         name: form.name,
         email: form.email,
+        password: form.password,
         role: form.role,
-        city: form.city
+        phone: form.phone,
+        city: form.city,
       });
 
+      const loginRes = await api.post("/api/auth/login", {
+        email: form.email,
+        password: form.password,
+      });
+
+      const { token, user } = loginRes.data;
+      login(token, user);
+
       showToast(`Account registered successfully as ${form.role.toUpperCase()}!`, "success");
-      setLoading(false);
 
       if (form.role === "employer") {
         navigate("/employer/dashboard");
       } else {
         navigate("/employee/dashboard");
       }
-    }, 600);
+    } catch (err) {
+      const msg = err?.response?.data?.message || "Registration failed. Please check your details and try again.";
+      showToast(msg, "error");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (

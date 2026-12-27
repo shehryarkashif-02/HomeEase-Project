@@ -83,6 +83,9 @@ app.use("/api/contracts", contractRoutes);
 const leaveRoutes = require("./routes/leaveRoutes");
 app.use("/api/leaves", leaveRoutes);
 
+const portalRoutes = require("./routes/portalRoutes");
+app.use("/api/portal", portalRoutes);
+
 // Real-time notifications with Socket.io
 io.on('connection', (socket) => {
   console.log('A user connected');
